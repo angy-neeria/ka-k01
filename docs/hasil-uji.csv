@@ -1,0 +1,9 @@
+id_uji,tanggal,perangkat_browser,harapan,hasil_aktual,status,perbaikan,penguji
+U01,,,"URL pages.dev terbuka tanpa login GitHub/Cloudflare",,,,
+U02,,,"Empat bagian lengkap; nama, tanggal, lokasi, dan jadwal konsisten",,,,
+U03,,,"Kedua gambar tampil dan memiliki teks alternatif",,,,
+U04,,,"Empat menu dan tombol Lihat Jadwal menuju bagian yang benar",,,,
+U05,,,"Di ponsel teks terbaca dan halaman tidak melebar keluar layar",,,,
+U06,,,"URL tetap berfungsi setelah server lokal dihentikan/laptop dimatikan",,,,
+U07,,,"Jadwal pembukaan berubah dari 09.00 menjadi 10.00 pada URL publik",,,,
+U08,,,"Jadwal pembukaan kembali 09.00; konten lain tetap berfungsi",,,,

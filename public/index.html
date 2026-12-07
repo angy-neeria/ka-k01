@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       EDIT: judul tab browser & deskripsi singkat untuk mesin pencari
+       ============================================================ -->
+  <title>CloudFest Kampus 2027 — Acara Kampus Fiktif</title>
+  <meta name="description" content="Website latihan Tugas Besar Komputasi Awan: acara kampus fiktif CloudFest Kampus 2027.">
+  <meta name="theme-color" content="#07060c">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Font dari Google Fonts (lisensi SIL Open Font License) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Menandai bahwa JavaScript aktif (untuk animasi muncul saat scroll) -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- Tautan lompat untuk pengguna keyboard / pembaca layar -->
+  <a class="skip-link" href="#tentang">Lewati ke konten</a>
+
+  <!-- ==============================================================
+       LAPISAN EFEK (dekorasi, dikendalikan js/animasi.js)
+       Boleh dihapus satu per satu jika tidak dipakai.
+       ============================================================== -->
+  <!-- Cahaya latar yang berganti warna sesuai bagian yang dilihat -->
+  <div class="latar" aria-hidden="true">
+    <div class="latar__cahaya latar__cahaya--1" data-parallax="40"></div>
+    <div class="latar__cahaya latar__cahaya--2" data-parallax="-30"></div>
+    <div class="latar__titik" data-parallax="-14"></div>
+  </div>
+
+  <!-- Garis progres scroll -->
+  <div class="bar-progres" id="barProgres" aria-hidden="true"></div>
+
+  <!-- Transisi sapu saat pindah menu -->
+  <div class="sapu" id="sapu" aria-hidden="true">
+    <div class="sapu__panel sapu__panel--3"></div>
+    <div class="sapu__panel sapu__panel--2"></div>
+    <div class="sapu__panel sapu__panel--1"></div>
+    <span class="sapu__label" id="sapuLabel"></span>
+  </div>
+
+  <!-- Kursor cahaya -->
+  <div class="kursor" id="kursor" aria-hidden="true"></div>
+
+  <!-- ==============================================================
+       NAVIGASI — empat menu wajib: Beranda, Tentang, Jadwal, Penyelenggara
+       href="#..." harus sama dengan id="..." pada tiap <section>
+       ============================================================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#beranda" aria-label="CloudFest Kampus, kembali ke beranda">
+        <img src="images/favicon.svg" alt="" width="26" height="26">
+        <span>CloudFest</span>
+      </a>
+
+      <nav class="nav__menu" id="menu" aria-label="Menu utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#penyelenggara">Penyelenggara</a>
+      </nav>
+
+      <a class="btn btn--small nav__cta" href="#jadwal">Lihat Jadwal</a>
+
+      <button class="nav__toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==============================================================
+         1. BERANDA — nama acara, tanggal, lokasi fiktif, deskripsi singkat,
+            dan tombol menuju jadwal (wajib)
+         ============================================================== -->
+    <section class="hero" id="beranda">
+      <div class="hero__frame">
+        <!-- Animasi garis cahaya (dibuat oleh js/script.js). Hanya dekorasi. -->
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+        <div class="hero__content">
+          <p class="eyebrow"><span class="eyebrow__diamond" aria-hidden="true"></span>Acara Kampus Fiktif</p>
+
+          <!-- EDIT: nama acara -->
+          <h1 class="hero__title reveal" data-huruf>CloudFest Kampus 2027<br><span class="text-gradient">Dari Laptop ke Awan</span></h1>
+
+          <!-- EDIT: deskripsi singkat (1–2 kalimat) -->
+          <p class="hero__desc">
+            Sehari belajar bersama tentang cara membangun, menyimpan, dan menerbitkan
+            website ke internet, dari baris kode pertama sampai bisa dibuka siapa saja.
+          </p>
+
+          <!-- EDIT: tanggal & lokasi fiktif -->
+          <ul class="hero__meta">
+            <li>
+              <span class="meta__label">Tanggal</span>
+              <span class="meta__value">Sabtu, 20 Februari 2027</span>
+            </li>
+            <li>
+              <span class="meta__label">Lokasi</span>
+              <span class="meta__value">Aula Cakrawala, Universitas Nusantara Fiktif</span>
+            </li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn" href="#jadwal">Lihat Jadwal <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#tentang">Tentang Acara</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         2. TENTANG — dua paragraf ringkas: tujuan & kegiatan (wajib)
+            + gambar 1 (wajib punya alt)
+         ============================================================== -->
+    <section class="section" id="tentang">
+      <div class="container split">
+        <aside class="split__side reveal">
+          <p class="eyebrow"><span class="eyebrow__diamond" aria-hidden="true"></span>Tentang Acara</p>
+          <ol class="side-steps" aria-label="Alur materi acara">
+            <li>Bangun</li>
+            <li>Simpan</li>
+            <li>Terbitkan</li>
+            <li>Pulihkan</li>
+          </ol>
+        </aside>
+
+        <div class="split__main">
+          <h2 class="section__title reveal" data-huruf>Belajar cloud dengan <span class="text-gradient">praktik langsung</span>.</h2>
+
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <!-- EDIT: paragraf 1 — TUJUAN acara -->
+              <p>
+                CloudFest Kampus 2027 bertujuan mengenalkan mahasiswa pada cara kerja
+                layanan komputasi awan secara sederhana. Peserta akan memahami bagaimana
+                sebuah website berpindah dari laptop ke repositori daring, lalu
+                diterbitkan agar bisa diakses publik tanpa perlu mengelola server sendiri.
+              </p>
+              <!-- EDIT: paragraf 2 — KEGIATAN acara -->
+              <p>
+                Kegiatan acara meliputi sesi pembukaan, talkshow bersama praktisi fiktif,
+                workshop pengelolaan versi dengan Git, serta pameran proyek mahasiswa.
+                Setiap sesi dirancang singkat dan praktis sehingga peserta dari semua
+                jurusan dapat mengikutinya.
+              </p>
+            </div>
+
+            <figure class="media reveal" data-miring>
+              <!-- GAMBAR 1 — ganti file di folder images/ bila perlu; alt wajib diisi -->
+              <img src="images/tentang-pita-cahaya.jpg"
+                   alt="Ilustrasi abstrak ratusan garis cahaya ungu dan biru yang menyempit di tengah lalu melebar lagi, melambangkan data yang mengalir menuju awan."
+                   width="1600" height="1000" loading="lazy">
+              <figcaption>Ilustrasi: aliran data menuju awan.</figcaption>
+            </figure>
+          </div>
+
+          <!-- EDIT: daftar topik (boleh ditambah/dihapus) -->
+          <div class="chips reveal" aria-label="Topik yang dibahas">
+            <span class="chip">HTML &amp; CSS</span>
+            <span class="chip">WSL / Ubuntu</span>
+            <span class="chip">VS Code</span>
+            <span class="chip">Git</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Cloudflare Pages</span>
+            <span class="chip">Deployment</span>
+            <span class="chip">Git Revert</span>
+            <span class="chip">Pengujian</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         PITA BERJALAN (dekorasi) — EDIT teks bebas.
+         Kelompok kedua adalah salinan agar putaran tidak terputus;
+         isinya harus SAMA dengan kelompok pertama.
+         ============================================================== -->
+    <div class="pita" aria-hidden="true">
+      <div class="pita__jalur">
+        <div class="pita__grup">
+          <span>Bangun</span><span>Commit</span><span>Push</span><span>Deploy</span><span>Uji</span><span>Pulihkan</span>
+        </div>
+        <div class="pita__grup">
+          <span>Bangun</span><span>Commit</span><span>Push</span><span>Deploy</span><span>Uji</span><span>Pulihkan</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==============================================================
+         3. JADWAL — minimal tiga agenda (wajib)
+            PENTING: jam pembukaan ada di dalam span ber-id jam-pembukaan
+            (Agenda 1 di bawah). Jangan ubah id-nya, karena dipakai untuk
+            latihan pembaruan (09.00 → 10.00) dan pemulihan (10.00 → 09.00).
+            Agenda berikutnya sengaja dimulai 10.30 supaya jadwal tetap
+            konsisten saat pembukaan diubah ke 10.00.
+         ============================================================== -->
+    <section class="section section--alt" id="jadwal">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="eyebrow__diamond" aria-hidden="true"></span>Jadwal Acara</p>
+          <h2 class="section__title" data-huruf>Satu hari, <span class="text-gradient">empat sesi</span>.</h2>
+          <p class="section__lead">Sabtu, 20 Februari 2027 · Semua sesi di Universitas Nusantara Fiktif.</p>
+        </div>
+
+        <ol class="schedule">
+          <!-- Agenda 1 — JANGAN ubah id="jam-pembukaan" -->
+          <li class="schedule__item reveal">
+            <time class="schedule__time"><span id="jam-pembukaan">09.00</span></time>
+            <div class="schedule__body">
+              <h3>Pembukaan &amp; Sambutan</h3>
+              <p>Registrasi ulang, sambutan panitia, dan pengenalan alur acara hari ini.</p>
+            </div>
+            <span class="schedule__room">Aula Cakrawala</span>
+          </li>
+
+          <!-- Agenda 2 — EDIT bebas -->
+          <li class="schedule__item reveal">
+            <time class="schedule__time">10.30</time>
+            <div class="schedule__body">
+              <h3>Talkshow: Website Statis di Era Cloud</h3>
+              <p>Diskusi santai tentang hosting tanpa server sendiri bersama narasumber fiktif.</p>
+            </div>
+            <span class="schedule__room">Aula Cakrawala</span>
+          </li>
+
+          <!-- Agenda 3 — EDIT bebas -->
+          <li class="schedule__item reveal">
+            <time class="schedule__time">13.00</time>
+            <div class="schedule__body">
+              <h3>Workshop Git &amp; Deployment</h3>
+              <p>Praktik commit, push, dan menerbitkan website ke alamat pages.dev.</p>
+            </div>
+            <span class="schedule__room">Lab Nimbus 3.01</span>
+          </li>
+
+          <!-- Agenda 4 — EDIT bebas (boleh dihapus, minimal tetap 3 agenda) -->
+          <li class="schedule__item reveal">
+            <time class="schedule__time">15.00</time>
+            <div class="schedule__body">
+              <h3>Pameran Proyek &amp; Penutupan</h3>
+              <p>Peserta menampilkan hasil karya, pengumuman proyek favorit, dan foto bersama.</p>
+            </div>
+            <span class="schedule__room">Selasar Stratus</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         4. PENYELENGGARA — nama penyelenggara fiktif, kode kelompok,
+            dan penjelasan bahwa situs adalah latihan (wajib)
+            + gambar 2 (wajib punya alt)
+         ============================================================== -->
+    <section class="section" id="penyelenggara">
+      <div class="container org">
+        <figure class="media media--tall reveal" data-miring>
+          <!-- GAMBAR 2 — alt wajib diisi -->
+          <img src="images/penyelenggara-jaringan-awan.jpg"
+               alt="Ilustrasi jaringan titik-titik cahaya merah muda yang saling terhubung membentuk awan, dengan latar merah gelap."
+               width="1600" height="1000" loading="lazy">
+          <figcaption>Ilustrasi: jaringan yang membentuk awan.</figcaption>
+        </figure>
+
+        <div class="org__body">
+          <p class="eyebrow reveal"><span class="eyebrow__diamond" aria-hidden="true"></span>Penyelenggara</p>
+
+          <!-- EDIT: nama penyelenggara fiktif -->
+          <h2 class="section__title reveal" data-huruf>Himpunan Mahasiswa <span class="text-gradient">Awan Nusantara</span></h2>
+
+          <dl class="org__facts reveal">
+            <div>
+              <dt>Penyelenggara</dt>
+              <dd>Himpunan Mahasiswa Awan Nusantara (fiktif)</dd>
+            </div>
+            <div>
+              <!-- EDIT: kode kelompok -->
+              <dt>Kode kelompok</dt>
+              <dd class="mono">K01</dd>
+            </div>
+            <div>
+              <dt>Mata kuliah</dt>
+              <dd>Komputasi Awan</dd>
+            </div>
+          </dl>
+
+          <div class="notice reveal" role="note" data-miring>
+            <strong>Situs ini adalah latihan.</strong>
+            Website ini dibuat untuk Tugas Besar mata kuliah Komputasi Awan. Nama acara,
+            tanggal, lokasi, narasumber, dan penyelenggara bersifat fiktif. Tidak ada
+            pendaftaran, pembayaran, atau pengumpulan data pribadi di situs ini.
+          </div>
+
+          <!-- OPSIONAL: tim & peran. Tulis nama panggilan/username GitHub saja.
+               JANGAN tulis NIM, nomor telepon, atau data pribadi lain. -->
+          <ul class="team reveal" aria-label="Tim pengelola">
+            <li data-miring><span class="team__role">Repositori &amp; hosting</span><span class="team__name">Anggota 1</span></li>
+            <li data-miring><span class="team__role">Konten beranda &amp; tentang</span><span class="team__name">Anggota 2</span></li>
+            <li data-miring><span class="team__role">Jadwal &amp; penyelenggara</span><span class="team__name">Anggota 3</span></li>
+            <li data-miring><span class="team__role">Pengujian &amp; dokumentasi</span><span class="team__name">Anggota 4</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==============================================================
+       HUD kiri bawah: jam & hitung mundur (hanya layar lebar)
+       EDIT data-tanggal = hari acara (format: TAHUN-BULAN-HARI, jam 00:00 WIB). Samakan dengan tanggal di Beranda.
+       ============================================================== -->
+  <div class="hud" id="hud" data-tanggal="2027-02-20T00:00:00+07:00">
+    <span class="hud__titik" aria-hidden="true"></span>
+    <span class="hud__jam mono" id="hudJam"></span>
+    <span class="hud__hitung" id="hudHitung"></span>
+    <span class="hud__kunci" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> pindah bagian</span>
+    <button class="hud__suara" id="tombolSuara" type="button" aria-pressed="false"><span>Suara: mati</span></button>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2027 CloudFest Kampus · Acara fiktif untuk latihan Tugas Besar Komputasi Awan.</p>
+      <p class="footer__links">
+        <a href="#beranda">Kembali ke atas ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- script.js = fungsi dasar (wajib), animasi.js = efek (opsional) -->
+  <script src="js/script.js" defer></script>
+  <script src="js/animasi.js" defer></script>
+</body>
+</html>
