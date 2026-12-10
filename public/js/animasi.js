@@ -11,10 +11,11 @@
    ================================================================= */
 
 var PENGATURAN = {
-  garisCahaya:   true,  // animasi garis ungu di beranda (bereaksi ke mouse)
+  intro:         true,  // layar pembuka dengan tombol SKIP (sekali per kunjungan)
+  kelopak:       true,  // kelopak & debu emas melayang di beranda (menghindari mouse)
   hurufAcak:     true,  // judul tersusun huruf demi huruf
   transisiSapu:  true,  // panel diagonal menyapu layar saat pindah menu
-  pintasanAngka: true,  // tombol keyboard 1–4 untuk pindah bagian
+  pintasanAngka: true,  // tombol keyboard 1–5 untuk pindah bagian
   kursorCahaya:  true,  // lingkaran cahaya mengikuti mouse
   efekMiring:    true,  // gambar & kartu miring 3D mengikuti mouse
   tombolMagnet:  true,  // tombol sedikit "tertarik" ke mouse
@@ -43,6 +44,49 @@ var PENGATURAN = {
     var h = 2166136261;
     for (var i = 0; i < teks.length; i++) { h ^= teks.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
+  }
+
+  /* ===============================================================
+     0. INTRO — tampil sekali per kunjungan (sessionStorage),
+        bisa dilewati (SKIP / Esc / klik) dan diputar ulang dari footer.
+     =============================================================== */
+  var intro = document.getElementById("intro");
+  var introSkip = document.getElementById("introSkip");
+  var introTimer = null;
+  function simpan(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function baca(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+
+  function tutupIntro() {
+    if (!intro || !intro.classList.contains("is-tampil") || intro.classList.contains("is-keluar")) return;
+    clearTimeout(introTimer);
+    intro.classList.add("is-keluar");
+    setTimeout(function () {
+      intro.classList.remove("is-tampil", "is-keluar");
+      intro.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }, 900);
+    simpan("introSelesai", "1");
+  }
+  function putarIntro() {
+    if (!intro || reduceMotion) return;
+    intro.classList.remove("is-keluar");
+    // ulang animasi CSS di dalam intro
+    var isi = intro.querySelector(".intro__isi");
+    var salinan = isi.cloneNode(true); isi.parentNode.replaceChild(salinan, isi);
+    intro.classList.add("is-tampil");
+    document.body.style.overflow = "hidden";
+    introTimer = setTimeout(tutupIntro, 3000);
+  }
+  if (intro) {
+    if (introSkip) introSkip.addEventListener("click", tutupIntro);
+    intro.addEventListener("click", tutupIntro);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter") tutupIntro(); });
+    var ulang = document.getElementById("ulangIntro");
+    if (ulang) {
+      if (!PENGATURAN.intro || reduceMotion) ulang.hidden = true;
+      else ulang.addEventListener("click", function () { window.scrollTo(0, 0); putarIntro(); });
+    }
+    if (PENGATURAN.intro && !baca("introSelesai")) putarIntro();
   }
 
   /* ===============================================================
@@ -86,8 +130,8 @@ var PENGATURAN = {
     }
     proses(el);
 
-    // huruf di dalam teks bergradasi: tiap huruf memotong bagian gradasinya sendiri
-    el.querySelectorAll(".text-gradient").forEach(function (g) {
+    // huruf di dalam teks emas bergradasi: tiap huruf memotong bagian gradasinya sendiri
+    el.querySelectorAll(".text-emas").forEach(function (g) {
       g.classList.add("is-split");
       var chars = g.querySelectorAll(".ch");
       chars.forEach(function (c, i) {
@@ -155,6 +199,8 @@ var PENGATURAN = {
     document.addEventListener("keydown", function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      var lbx = document.getElementById("lightbox");
+      if (lbx && !lbx.hidden) return;
       var n = parseInt(e.key, 10);
       if (n >= 1 && n <= menuLinks.length) {
         var a = menuLinks[n - 1];
@@ -196,7 +242,7 @@ var PENGATURAN = {
         bunyi(880);
       });
       // bunyi kecil saat mouse menyentuh menu/tombol
-      document.querySelectorAll(".nav__menu a, .btn").forEach(function (el) {
+      document.querySelectorAll(".nav__menu a, .btn, .kartu-game, .tab__btn").forEach(function (el) {
         el.addEventListener("pointerenter", function () { bunyi(1200); });
       });
     }
@@ -319,115 +365,107 @@ var PENGATURAN = {
   }
 
   /* ===============================================================
-     8. GARIS CAHAYA DI BERANDA (canvas)
-        Garis membentuk pita yang menyempit di tengah, berputar pelan,
-        dan "tertarik" ke arah mouse.
+     8. KELOPAK & DEBU EMAS DI BERANDA (canvas)
+        Kelopak jatuh pelan sambil berputar, debu emas berkelip.
+        Partikel menjauh dari mouse.
      =============================================================== */
   var canvas = document.getElementById("heroCanvas");
-  if (!PENGATURAN.garisCahaya || !canvas || !canvas.getContext) return;
+  if (!PENGATURAN.kelopak || !canvas || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
 
-  // Warna garis (R, G, B). Ubah di sini jika warna aksen di CSS diganti.
-  var COLOR_A = [124, 140, 255]; // biru
-  var COLOR_B = [199, 125, 255]; // ungu
-  var COLOR_C = [255, 110, 170]; // merah muda
+  // Warna kelopak & debu (R, G, B). Ubah jika warna aksen di CSS diganti.
+  var WARNA_KELOPAK = [[168, 50, 58], [201, 84, 92], [239, 230, 210], [122, 29, 36]];
+  var WARNA_DEBU = [241, 217, 160];
 
-  var W = 0, H = 0, running = false, start = performance.now();
-  var tarik = { x: 0, y: 0, kuat: 0 };   // posisi mouse yang diperhalus
+  var W = 0, H = 0, running = false, partikel = [], last = 0;
+
+  function acak(a, b) { return a + Math.random() * (b - a); }
+  function buatPartikel(diAtas) {
+    var debu = Math.random() < 0.45;
+    return {
+      debu: debu,
+      x: acak(0, W), y: diAtas ? acak(-60, -10) : acak(0, H),
+      r: debu ? acak(0.6, 1.8) : acak(4, 11),
+      vx: acak(-0.15, 0.35), vy: debu ? acak(-0.08, 0.12) : acak(0.25, 0.8),
+      rot: acak(0, 6.28), vr: acak(-0.02, 0.02),
+      goyang: acak(0, 6.28), alpha: debu ? acak(0.3, 0.9) : acak(0.45, 0.9),
+      warna: WARNA_KELOPAK[Math.floor(Math.random() * WARNA_KELOPAK.length)],
+      kedip: acak(0.5, 2)
+    };
+  }
 
   function resize() {
     var rect = canvas.getBoundingClientRect();
     W = rect.width; H = rect.height;
-    var dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!running) draw(0);
+    var jumlah = Math.round(Math.min(160, W * H / 9000));
+    partikel = [];
+    for (var i = 0; i < jumlah; i++) partikel.push(buatPartikel(false));
+    if (!running) draw(0, 0);
   }
 
-  function mix(a, b, t) {
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  function gambarKelopak(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.scale(1, 0.55 + 0.45 * Math.sin(p.goyang));   // efek kelopak berputar 3D
+    ctx.beginPath();
+    ctx.moveTo(-p.r, 0);
+    ctx.quadraticCurveTo(0, -p.r * 0.9, p.r, 0);
+    ctx.quadraticCurveTo(0, p.r * 0.7, -p.r, 0);
+    ctx.fillStyle = "rgba(" + p.warna[0] + "," + p.warna[1] + "," + p.warna[2] + "," + p.alpha.toFixed(2) + ")";
+    ctx.fill();
+    ctx.restore();
   }
 
-  function draw(time) {
-    var small = W < 700;
-    var lines = small ? 44 : 72;
-    var step = small ? 12 : 10;
-    var chunk = 6;
-    var cx = W * 0.5;
-    var cy = H * (small ? 0.2 : 0.3);      // posisi "pinggang" garis (0 = atas, 1 = bawah)
-    var size = Math.min(H, W * 0.9);
-    var t = time * 0.00022;
-
-    // mouse diperhalus supaya gerakan garis lembut
+  function draw(t, dt) {
+    ctx.clearRect(0, 0, W, H);
     var rect = canvas.getBoundingClientRect();
     var mx = mouse.x - rect.left, my = mouse.y - rect.top;
-    var diDalam = gerakMouse && mouse.ada && mx >= 0 && my >= 0 && mx <= W && my <= H;
-    tarik.x += (mx - tarik.x) * 0.08;
-    tarik.y += (my - tarik.y) * 0.08;
-    tarik.kuat += ((diDalam ? 1 : 0) - tarik.kuat) * 0.05;
-    var sigma = W * 0.11;
+    var adaMouse = gerakMouse && mouse.ada && my > 0 && my < H;
+    var k = Math.min(dt / 16.7, 3);
 
-    ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
-    ctx.lineCap = "round";
+    for (var i = 0; i < partikel.length; i++) {
+      var p = partikel[i];
+      p.goyang += 0.03 * k;
+      p.x += (p.vx + Math.sin(p.goyang) * 0.3) * k;
+      p.y += p.vy * k;
+      p.rot += p.vr * k;
 
-    for (var i = 0; i < lines; i++) {
-      var k = i / lines;
-      var phase = k * Math.PI * 2 + t;
-      var c = k < 0.5 ? mix(COLOR_A, COLOR_B, k * 2) : mix(COLOR_B, COLOR_C, (k - 0.5) * 2);
-      var rgb = Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]);
-
-      var pts = [];
-      for (var x = -30; x <= W + 30; x += step) {
-        var u = Math.abs(x - cx) / (W / 2);
-        var amp = size * (0.03 + 0.62 * Math.pow(u, 1.6));
-        var a = phase + (x - cx) / W * 2.4;
-        var y = cy + amp * Math.sin(a) + 9 * Math.sin(x / 170 + i * 0.7 + t * 2.4);
-        if (tarik.kuat > 0.01) {
-          var d = (x - tarik.x) / sigma;
-          y += (tarik.y - y) * 0.35 * tarik.kuat * Math.exp(-d * d);
-        }
-        pts.push(x, y, 0.5 + 0.5 * Math.cos(a));
+      if (adaMouse) {                              // menjauh dari mouse
+        var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < 22000) { var f = (1 - d2 / 22000) * 2.2 * k; var d = Math.sqrt(d2) || 1; p.x += dx / d * f; p.y += dy / d * f; }
       }
+      if (p.y > H + 20 || p.x > W + 30 || p.x < -30 || p.y < -80) { partikel[i] = buatPartikel(true); partikel[i].y = p.debu ? acak(0, H) : -20; continue; }
 
-      for (var p = 0; p < pts.length - 3; p += chunk * 3) {
-        var end = Math.min(p + chunk * 3 + 3, pts.length);
-        var depth = pts[Math.min(p + Math.floor(chunk / 2) * 3 + 2, end - 1)];
-        var alpha = 0.06 + 0.4 * depth * depth;
+      if (p.debu) {
+        var a = p.alpha * (0.55 + 0.45 * Math.sin(t * 0.001 * p.kedip + p.goyang));
         ctx.beginPath();
-        ctx.moveTo(pts[p], pts[p + 1]);
-        for (var q = p + 3; q < end; q += 3) ctx.lineTo(pts[q], pts[q + 1]);
-        ctx.strokeStyle = "rgba(" + rgb + "," + (alpha * 0.22).toFixed(3) + ")";
-        ctx.lineWidth = 3.2;
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(" + rgb + "," + alpha.toFixed(3) + ")";
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        ctx.arc(p.x, p.y, p.r, 0, 6.283);
+        ctx.fillStyle = "rgba(" + WARNA_DEBU.join(",") + "," + a.toFixed(2) + ")";
+        ctx.shadowColor = "rgba(241,217,160,.8)"; ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      } else {
+        gambarKelopak(p);
       }
     }
-    ctx.globalCompositeOperation = "source-over";
   }
 
   function loop(now) {
     if (!running) return;
-    draw(now - start);
+    draw(now, last ? now - last : 16.7);
+    last = now;
     requestAnimationFrame(loop);
   }
-  function play() {
-    if (running || reduceMotion) return;
-    running = true;
-    requestAnimationFrame(loop);
-  }
+  function play() { if (running || reduceMotion) return; running = true; last = 0; requestAnimationFrame(loop); }
   function pause() { running = false; }
 
   window.addEventListener("resize", resize);
   resize();
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      entries[0].isIntersecting ? play() : pause();
-    }).observe(canvas);
-  } else {
-    play();
-  }
+    new IntersectionObserver(function (entries) { entries[0].isIntersecting ? play() : pause(); }).observe(canvas);
+  } else { play(); }
 })();

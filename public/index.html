@@ -4,68 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ============================================================
-       EDIT: judul tab browser & deskripsi singkat untuk mesin pencari
-       ============================================================ -->
-  <title>CloudFest Kampus 2027 — Acara Kampus Fiktif</title>
-  <meta name="description" content="Website latihan Tugas Besar Komputasi Awan: acara kampus fiktif CloudFest Kampus 2027.">
-  <meta name="theme-color" content="#07060c">
-
+  <!-- EDIT: judul tab browser & deskripsi singkat -->
+  <title>Malam Ulasan Ekspedisi 2027 — Hub Review Game (Acara Fiktif)</title>
+  <meta name="description" content="Website latihan Tugas Besar Komputasi Awan: acara fiktif Malam Ulasan Ekspedisi, hub review game dengan ulasan, galeri, dan alur cerita.">
+  <meta name="theme-color" content="#0a0809">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-  <!-- Font dari Google Fonts (lisensi SIL Open Font License) -->
+  <!-- Font Google Fonts (lisensi SIL Open Font License) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- Menandai bahwa JavaScript aktif (untuk animasi muncul saat scroll) -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-  <!-- Tautan lompat untuk pengguna keyboard / pembaca layar -->
-  <a class="skip-link" href="#tentang">Lewati ke konten</a>
+  <a class="skip-link" href="#game">Lewati ke daftar game</a>
 
   <!-- ==============================================================
-       LAPISAN EFEK (dekorasi, dikendalikan js/animasi.js)
-       Boleh dihapus satu per satu jika tidak dipakai.
+       INTRO (bisa dilewati dengan tombol SKIP; tampil sekali per kunjungan)
+       Hapus blok ini jika tidak ingin ada intro.
        ============================================================== -->
-  <!-- Cahaya latar yang berganti warna sesuai bagian yang dilihat -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__isi">
+      <p class="intro__kecil">Acara Fiktif · Kode K01</p>
+      <p class="intro__judul">Malam Ulasan<br><em>Ekspedisi</em></p>
+      <div class="intro__garis"><span></span></div>
+    </div>
+    <button class="intro__skip" id="introSkip" type="button" tabindex="-1">SKIP ✦</button>
+  </div>
+
+  <!-- LAPISAN EFEK (dekorasi, dikendalikan js/animasi.js) -->
   <div class="latar" aria-hidden="true">
     <div class="latar__cahaya latar__cahaya--1" data-parallax="40"></div>
     <div class="latar__cahaya latar__cahaya--2" data-parallax="-30"></div>
-    <div class="latar__titik" data-parallax="-14"></div>
+    <div class="latar__butir"></div>
   </div>
-
-  <!-- Garis progres scroll -->
   <div class="bar-progres" id="barProgres" aria-hidden="true"></div>
-
-  <!-- Transisi sapu saat pindah menu -->
   <div class="sapu" id="sapu" aria-hidden="true">
     <div class="sapu__panel sapu__panel--3"></div>
     <div class="sapu__panel sapu__panel--2"></div>
     <div class="sapu__panel sapu__panel--1"></div>
     <span class="sapu__label" id="sapuLabel"></span>
   </div>
-
-  <!-- Kursor cahaya -->
   <div class="kursor" id="kursor" aria-hidden="true"></div>
 
   <!-- ==============================================================
-       NAVIGASI — empat menu wajib: Beranda, Tentang, Jadwal, Penyelenggara
-       href="#..." harus sama dengan id="..." pada tiap <section>
+       NAVIGASI — empat menu wajib (Beranda, Tentang, Jadwal,
+       Penyelenggara) + menu Game. href="#..." = id section.
        ============================================================== -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="#beranda" aria-label="CloudFest Kampus, kembali ke beranda">
-        <img src="images/favicon.svg" alt="" width="26" height="26">
-        <span>CloudFest</span>
+      <a class="brand" href="#beranda" aria-label="Malam Ulasan Ekspedisi, kembali ke beranda">
+        <img src="images/favicon.svg" alt="" width="28" height="28">
+        <span>Ulasan<em>Ekspedisi</em></span>
       </a>
 
       <nav class="nav__menu" id="menu" aria-label="Menu utama">
         <a href="#beranda">Beranda</a>
+        <a href="#game">Game</a>
         <a href="#tentang">Tentang</a>
         <a href="#jadwal">Jadwal</a>
         <a href="#penyelenggara">Penyelenggara</a>
@@ -82,182 +80,385 @@
   <main>
 
     <!-- ==============================================================
-         1. BERANDA — nama acara, tanggal, lokasi fiktif, deskripsi singkat,
-            dan tombol menuju jadwal (wajib)
+         1. BERANDA — nama acara, tanggal, lokasi fiktif, deskripsi,
+            tombol menuju jadwal (wajib)
          ============================================================== -->
     <section class="hero" id="beranda">
-      <div class="hero__frame">
-        <!-- Animasi garis cahaya (dibuat oleh js/script.js). Hanya dekorasi. -->
-        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__sinar" aria-hidden="true"></div>
+      <!-- Lukisan dekorasi di kanan (ilustrasi buatan sendiri) -->
+      <div class="hero__lukisan" aria-hidden="true" data-parallax="-24">
+        <img src="images/sampul-clair-obscur.jpg" alt="" width="900" height="1200">
+      </div>
 
-        <div class="hero__content">
-          <p class="eyebrow"><span class="eyebrow__diamond" aria-hidden="true"></span>Acara Kampus Fiktif</p>
+      <div class="hero__content container">
+        <p class="eyebrow reveal">✦ No.00 — Acara Fiktif · Hub Review Game</p>
 
-          <!-- EDIT: nama acara -->
-          <h1 class="hero__title reveal" data-huruf>CloudFest Kampus 2027<br><span class="text-gradient">Dari Laptop ke Awan</span></h1>
+        <!-- EDIT: nama acara -->
+        <h1 class="hero__title reveal" data-huruf>Malam Ulasan <span class="text-emas">Ekspedisi</span> 2027</h1>
 
-          <!-- EDIT: deskripsi singkat (1–2 kalimat) -->
-          <p class="hero__desc">
-            Sehari belajar bersama tentang cara membangun, menyimpan, dan menerbitkan
-            website ke internet, dari baris kode pertama sampai bisa dibuka siapa saja.
-          </p>
+        <!-- EDIT: deskripsi singkat -->
+        <p class="hero__desc reveal">
+          Satu malam untuk membedah game favorit: pilih game, baca ulasan kelompok,
+          jelajahi galeri, lalu ikuti alur ceritanya dari awal.
+        </p>
 
-          <!-- EDIT: tanggal & lokasi fiktif -->
-          <ul class="hero__meta">
-            <li>
-              <span class="meta__label">Tanggal</span>
-              <span class="meta__value">Sabtu, 20 Februari 2027</span>
-            </li>
-            <li>
-              <span class="meta__label">Lokasi</span>
-              <span class="meta__value">Aula Cakrawala, Universitas Nusantara Fiktif</span>
-            </li>
-          </ul>
-
-          <div class="hero__actions">
-            <a class="btn" href="#jadwal">Lihat Jadwal <span aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="#tentang">Tentang Acara</a>
+        <!-- EDIT: tanggal & lokasi fiktif -->
+        <dl class="hero__meta reveal">
+          <div>
+            <dt>Tanggal</dt>
+            <dd>Sabtu, 20 Februari 2027</dd>
           </div>
+          <div>
+            <dt>Lokasi fiktif</dt>
+            <dd>Pelabuhan Lumière, Lumière</dd>
+          </div>
+        </dl>
+
+        <div class="hero__actions reveal">
+          <a class="btn" href="#jadwal">Lihat Jadwal <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#game">Pilih Game</a>
         </div>
       </div>
+
+      <p class="hero__scroll" aria-hidden="true">Gulir ✦</p>
     </section>
 
-
-    <!-- ==============================================================
-         2. TENTANG — dua paragraf ringkas: tujuan & kegiatan (wajib)
-            + gambar 1 (wajib punya alt)
-         ============================================================== -->
-    <section class="section" id="tentang">
-      <div class="container split">
-        <aside class="split__side reveal">
-          <p class="eyebrow"><span class="eyebrow__diamond" aria-hidden="true"></span>Tentang Acara</p>
-          <ol class="side-steps" aria-label="Alur materi acara">
-            <li>Bangun</li>
-            <li>Simpan</li>
-            <li>Terbitkan</li>
-            <li>Pulihkan</li>
-          </ol>
-        </aside>
-
-        <div class="split__main">
-          <h2 class="section__title reveal" data-huruf>Belajar cloud dengan <span class="text-gradient">praktik langsung</span>.</h2>
-
-          <div class="about-grid">
-            <div class="about-text reveal">
-              <!-- EDIT: paragraf 1 — TUJUAN acara -->
-              <p>
-                CloudFest Kampus 2027 bertujuan mengenalkan mahasiswa pada cara kerja
-                layanan komputasi awan secara sederhana. Peserta akan memahami bagaimana
-                sebuah website berpindah dari laptop ke repositori daring, lalu
-                diterbitkan agar bisa diakses publik tanpa perlu mengelola server sendiri.
-              </p>
-              <!-- EDIT: paragraf 2 — KEGIATAN acara -->
-              <p>
-                Kegiatan acara meliputi sesi pembukaan, talkshow bersama praktisi fiktif,
-                workshop pengelolaan versi dengan Git, serta pameran proyek mahasiswa.
-                Setiap sesi dirancang singkat dan praktis sehingga peserta dari semua
-                jurusan dapat mengikutinya.
-              </p>
-            </div>
-
-            <figure class="media reveal" data-miring>
-              <!-- GAMBAR 1 — ganti file di folder images/ bila perlu; alt wajib diisi -->
-              <img src="images/tentang-pita-cahaya.jpg"
-                   alt="Ilustrasi abstrak ratusan garis cahaya ungu dan biru yang menyempit di tengah lalu melebar lagi, melambangkan data yang mengalir menuju awan."
-                   width="1600" height="1000" loading="lazy">
-              <figcaption>Ilustrasi: aliran data menuju awan.</figcaption>
-            </figure>
-          </div>
-
-          <!-- EDIT: daftar topik (boleh ditambah/dihapus) -->
-          <div class="chips reveal" aria-label="Topik yang dibahas">
-            <span class="chip">HTML &amp; CSS</span>
-            <span class="chip">WSL / Ubuntu</span>
-            <span class="chip">VS Code</span>
-            <span class="chip">Git</span>
-            <span class="chip">GitHub</span>
-            <span class="chip">Cloudflare Pages</span>
-            <span class="chip">Deployment</span>
-            <span class="chip">Git Revert</span>
-            <span class="chip">Pengujian</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ==============================================================
-         PITA BERJALAN (dekorasi) — EDIT teks bebas.
-         Kelompok kedua adalah salinan agar putaran tidak terputus;
-         isinya harus SAMA dengan kelompok pertama.
-         ============================================================== -->
+    <!-- Pita berjalan (dekorasi). Grup kedua = salinan grup pertama. -->
     <div class="pita" aria-hidden="true">
       <div class="pita__jalur">
-        <div class="pita__grup">
-          <span>Bangun</span><span>Commit</span><span>Push</span><span>Deploy</span><span>Uji</span><span>Pulihkan</span>
-        </div>
-        <div class="pita__grup">
-          <span>Bangun</span><span>Commit</span><span>Push</span><span>Deploy</span><span>Uji</span><span>Pulihkan</span>
-        </div>
+        <div class="pita__grup"><span>Ulasan</span><span>Galeri</span><span>Alur Cerita</span><span>Ekspedisi</span><span>Lumière</span></div>
+        <div class="pita__grup"><span>Ulasan</span><span>Galeri</span><span>Alur Cerita</span><span>Ekspedisi</span><span>Lumière</span></div>
       </div>
     </div>
 
 
     <!-- ==============================================================
-         3. JADWAL — minimal tiga agenda (wajib)
-            PENTING: jam pembukaan ada di dalam span ber-id jam-pembukaan
-            (Agenda 1 di bawah). Jangan ubah id-nya, karena dipakai untuk
-            latihan pembaruan (09.00 → 10.00) dan pemulihan (10.00 → 09.00).
-            Agenda berikutnya sengaja dimulai 10.30 supaya jadwal tetap
-            konsisten saat pembukaan diubah ke 10.00.
+         GAME — pilih game, lalu lihat Ulasan / Galeri / Alur Cerita.
+
+         CARA MENAMBAH GAME BARU:
+         1. Salin satu <button class="kartu-game"> di daftar, ganti
+            data-game="nama-game", judul, genre, dan gambar sampul.
+         2. Salin satu <article class="detail-game"> di bawahnya,
+            ganti id="detail-nama-game" (harus "detail-" + data-game).
+         3. Hapus atribut "disabled" dan label "Segera" pada kartu.
          ============================================================== -->
-    <section class="section section--alt" id="jadwal">
+    <section class="section" id="game">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow"><span class="eyebrow__diamond" aria-hidden="true"></span>Jadwal Acara</p>
-          <h2 class="section__title" data-huruf>Satu hari, <span class="text-gradient">empat sesi</span>.</h2>
-          <p class="section__lead">Sabtu, 20 Februari 2027 · Semua sesi di Universitas Nusantara Fiktif.</p>
+        <header class="section__head reveal">
+          <p class="eyebrow">✦ No.01 — Pilih Game</p>
+          <h2 class="section__title" data-huruf>Pilih <span class="text-emas">game</span>, buka ulasannya.</h2>
+          <p class="section__lead">Klik salah satu kartu. Ulasan, galeri, dan alur cerita game itu akan muncul di bawah.</p>
+        </header>
+
+        <div class="daftar-game" role="tablist" aria-label="Daftar game">
+
+          <!-- KARTU GAME 1 -->
+          <button class="kartu-game reveal" type="button" role="tab" data-game="clair-obscur"
+                  aria-selected="true" aria-controls="detail-clair-obscur" data-miring>
+            <span class="kartu-game__no">No.01</span>
+            <span class="kartu-game__tag">Diulas</span>
+            <img class="kartu-game__sampul" src="images/sampul-clair-obscur.jpg"
+                 alt="Sampul ilustrasi abstrak: bulatan cahaya keemasan di atas latar merah gelap dengan kelopak beterbangan."
+                 width="900" height="1200" loading="lazy">
+            <span class="kartu-game__info">
+              <span class="kartu-game__judul">Clair Obscur: Expedition 33</span>
+              <span class="kartu-game__genre">RPG turn-based · 2025</span>
+            </span>
+          </button>
+
+          <!-- KARTU GAME 2 (slot kosong) -->
+          <button class="kartu-game kartu-game--kosong reveal" type="button" role="tab" data-game="game-2"
+                  aria-selected="false" disabled>
+            <span class="kartu-game__no">No.02</span>
+            <span class="kartu-game__tag">Segera</span>
+            <span class="kartu-game__sampul kartu-game__sampul--kosong" aria-hidden="true">✦</span>
+            <span class="kartu-game__info">
+              <span class="kartu-game__judul">Slot game berikutnya</span>
+              <span class="kartu-game__genre">Ditentukan kelompok</span>
+            </span>
+          </button>
+
+          <!-- KARTU GAME 3 (slot kosong) -->
+          <button class="kartu-game kartu-game--kosong reveal" type="button" role="tab" data-game="game-3"
+                  aria-selected="false" disabled>
+            <span class="kartu-game__no">No.03</span>
+            <span class="kartu-game__tag">Segera</span>
+            <span class="kartu-game__sampul kartu-game__sampul--kosong" aria-hidden="true">✦</span>
+            <span class="kartu-game__info">
+              <span class="kartu-game__judul">Slot game berikutnya</span>
+              <span class="kartu-game__genre">Ditentukan kelompok</span>
+            </span>
+          </button>
         </div>
+
+
+        <!-- ============================================================
+             DETAIL GAME: Clair Obscur: Expedition 33
+             ============================================================ -->
+        <article class="detail-game" id="detail-clair-obscur" role="tabpanel" aria-label="Clair Obscur: Expedition 33">
+
+          <header class="detail-game__head">
+            <div>
+              <p class="eyebrow">✦ No.01 · Sandfall Interactive</p>
+              <h3 class="detail-game__judul">Clair Obscur: <em>Expedition 33</em></h3>
+            </div>
+            <!-- Tab isi game -->
+            <div class="tab" role="tablist" aria-label="Isi game">
+              <button class="tab__btn" type="button" role="tab" aria-selected="true"  data-tab="ulasan">Ulasan</button>
+              <button class="tab__btn" type="button" role="tab" aria-selected="false" data-tab="galeri">Galeri</button>
+              <button class="tab__btn" type="button" role="tab" aria-selected="false" data-tab="alur">Alur Cerita</button>
+            </div>
+          </header>
+
+          <!-- ---------- TAB: ULASAN ---------- -->
+          <div class="panel" data-panel="ulasan" role="tabpanel">
+            <h4 class="panel__judul">Ulasan</h4>
+            <div class="ulasan">
+
+              <!-- EDIT: nilai kelompok (0–10). Ubah angka DAN --nilai. -->
+              <div class="nilai" style="--nilai: 9.0">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="nilai__jalur" cx="60" cy="60" r="52"/>
+                  <circle class="nilai__isi" cx="60" cy="60" r="52"/>
+                </svg>
+                <span class="nilai__angka">9.0</span>
+                <span class="nilai__label">Nilai kelompok</span>
+              </div>
+
+              <div class="ulasan__teks">
+                <!-- EDIT: ulasan kelompok. Teks di bawah hanya CONTOH, tulis ulang dengan pendapat kalian. -->
+                <p class="ulasan__contoh">Contoh ulasan — ganti dengan pendapat kelompok.</p>
+                <p>
+                  Clair Obscur: Expedition 33 terasa seperti lukisan yang bisa dimainkan. Dunianya
+                  terinspirasi Prancis era Belle Époque, penuh warna kontras terang dan gelap, dan
+                  setiap area baru terasa seperti kanvas yang berbeda.
+                </p>
+                <p>
+                  Pertarungannya bergiliran, tetapi pemain tetap harus sigap menghindar dan menangkis
+                  serangan musuh tepat waktu. Perpaduan strategi dan refleks ini membuat setiap
+                  pertarungan menegangkan. Ceritanya emosional dan penuh misteri, didukung musik
+                  orkestra yang kuat.
+                </p>
+
+                <div class="plusmin">
+                  <div>
+                    <p class="plusmin__judul plusmin__judul--plus">Kelebihan</p>
+                    <ul>
+                      <li>Gaya visual seperti lukisan hidup</li>
+                      <li>Pertarungan turn-based dengan aksi menghindar &amp; menangkis</li>
+                      <li>Cerita misteri yang emosional</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="plusmin__judul plusmin__judul--min">Kekurangan</p>
+                    <ul>
+                      <li>EDIT: tulis kekurangan menurut kelompok</li>
+                      <li>EDIT: misalnya tingkat kesulitan atau peta</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Info game (fakta) -->
+              <dl class="info-game">
+                <div><dt>Pengembang</dt><dd>Sandfall Interactive</dd></div>
+                <div><dt>Penerbit</dt><dd>Kepler Interactive</dd></div>
+                <div><dt>Rilis</dt><dd>24 April 2025</dd></div>
+                <div><dt>Platform</dt><dd>PC, PS5, Xbox Series X|S</dd></div>
+                <div><dt>Genre</dt><dd>RPG turn-based</dd></div>
+                <div><dt>Penghargaan</dt><dd>Game of the Year, The Game Awards 2025</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- ---------- TAB: GALERI ----------
+               Klik gambar untuk memperbesar (← → untuk pindah, Esc untuk tutup).
+               Gambar di bawah adalah ilustrasi abstrak buatan sendiri, BUKAN
+               cuplikan game. Jika diganti screenshot game, tulis sumbernya
+               di README dan di figcaption. -->
+          <div class="panel" data-panel="galeri" role="tabpanel">
+            <h4 class="panel__judul">Galeri</h4>
+            <p class="panel__catatan">Ilustrasi abstrak buatan kelompok, terinspirasi suasana game. Bukan cuplikan resmi.</p>
+            <div class="galeri">
+              <figure class="galeri__item galeri__item--besar">
+                <a href="images/galeri/01-senja-pelabuhan.jpg" data-lightbox="clair-obscur">
+                  <img src="images/galeri/01-senja-pelabuhan.jpg" width="1600" height="1000" loading="lazy"
+                       alt="Lukisan abstrak matahari senja keemasan di atas laut bergaris biru tua.">
+                </a>
+                <figcaption><span>No.01</span> Senja di pelabuhan</figcaption>
+              </figure>
+              <figure class="galeri__item">
+                <a href="images/galeri/02-kelopak-gugur.jpg" data-lightbox="clair-obscur">
+                  <img src="images/galeri/02-kelopak-gugur.jpg" width="1600" height="1000" loading="lazy"
+                       alt="Pusaran kelopak merah dan gading beterbangan di latar gelap.">
+                </a>
+                <figcaption><span>No.02</span> Kelopak gugur</figcaption>
+              </figure>
+              <figure class="galeri__item">
+                <a href="images/galeri/03-kanvas-retak.jpg" data-lightbox="clair-obscur">
+                  <img src="images/galeri/03-kanvas-retak.jpg" width="1600" height="1000" loading="lazy"
+                       alt="Retakan keemasan bercabang menyala di atas kanvas gelap.">
+                </a>
+                <figcaption><span>No.03</span> Kanvas retak</figcaption>
+              </figure>
+              <figure class="galeri__item">
+                <a href="images/galeri/04-terang-gelap.jpg" data-lightbox="clair-obscur">
+                  <img src="images/galeri/04-terang-gelap.jpg" width="1600" height="1000" loading="lazy"
+                       alt="Bola gading disinari cahaya keras dari samping, separuh tenggelam dalam bayangan.">
+                </a>
+                <figcaption><span>No.04</span> Terang dan gelap</figcaption>
+              </figure>
+              <figure class="galeri__item">
+                <a href="images/galeri/05-ombak-cat.jpg" data-lightbox="clair-obscur">
+                  <img src="images/galeri/05-ombak-cat.jpg" width="1600" height="1000" loading="lazy"
+                       alt="Goresan kuas bergelombang biru tua dan emas seperti ombak, dengan bulan pucat di pojok.">
+                </a>
+                <figcaption><span>No.05</span> Ombak cat</figcaption>
+              </figure>
+              <figure class="galeri__item galeri__item--lebar">
+                <a href="images/galeri/06-debu-emas.jpg" data-lightbox="clair-obscur">
+                  <img src="images/galeri/06-debu-emas.jpg" width="1600" height="1000" loading="lazy"
+                       alt="Partikel debu emas berputar membentuk spiral di ruang gelap.">
+                </a>
+                <figcaption><span>No.06</span> Debu emas</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- ---------- TAB: ALUR CERITA ----------
+               Ringkasan ditulis sendiri, tanpa spoiler besar.
+               Bagian bertanda spoiler disembunyikan dalam <details>. -->
+          <div class="panel" data-panel="alur" role="tabpanel">
+            <h4 class="panel__judul">Alur Cerita</h4>
+            <ol class="alur">
+              <li class="alur__item">
+                <span class="alur__no">Bab 01</span>
+                <h5>Kota Lumière dan Sang Pelukis</h5>
+                <p>
+                  Lumière adalah kota pulau yang terpisah dari daratan sejak dunia retak puluhan tahun lalu.
+                  Setiap tahun, sosok misterius bernama <em>Paintress</em> melukis sebuah angka di monolit
+                  raksasa. Semua orang yang usianya sama atau lebih tua dari angka itu lenyap.
+                  Peristiwa ini disebut <em>Gommage</em>.
+                </p>
+              </li>
+              <li class="alur__item">
+                <span class="alur__no">Bab 02</span>
+                <h5>Angka 33</h5>
+                <p>
+                  Angka yang dilukis terus berkurang. Kali ini angkanya 33. Sebelum malam itu tiba,
+                  warga kota menghabiskan hari terakhir bersama orang-orang yang akan pergi.
+                </p>
+              </li>
+              <li class="alur__item">
+                <span class="alur__no">Bab 03</span>
+                <h5>Ekspedisi Berangkat</h5>
+                <p>
+                  Setelah Gommage, Lumière selalu mengirim ekspedisi sukarelawan ke daratan untuk
+                  menghentikan Paintress. Belum ada yang berhasil. Ekspedisi 33 dipimpin Gustave,
+                  seorang insinyur dengan lengan mekanik buatannya sendiri.
+                </p>
+              </li>
+              <li class="alur__item">
+                <span class="alur__no">Bab 04</span>
+                <h5>Menyeberang ke Benua</h5>
+                <p>
+                  Di daratan, ekspedisi menemukan dunia yang ganjil dan indah, penuh makhluk aneh dan
+                  jejak ekspedisi-ekspedisi sebelumnya. Perjalanan menuju monolit pun dimulai.
+                </p>
+              </li>
+              <li class="alur__item alur__item--spoiler">
+                <span class="alur__no">Bab 05</span>
+                <details>
+                  <summary>Bagian berikutnya mengandung spoiler — klik untuk membuka</summary>
+                  <!-- EDIT: tulis ringkasan lanjutan dengan kata-kata kelompok sendiri -->
+                  <p>Ditulis oleh kelompok. Ceritakan misteri yang terungkap dengan kata-kata sendiri.</p>
+                </details>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         2. TENTANG — dua paragraf: tujuan & kegiatan acara (wajib)
+         ============================================================== -->
+    <section class="section section--gelap" id="tentang">
+      <div class="container split">
+        <aside class="split__side reveal">
+          <p class="eyebrow">✦ No.02 — Tentang</p>
+          <p class="split__angka" aria-hidden="true">33</p>
+        </aside>
+        <div class="split__main">
+          <h2 class="section__title reveal" data-huruf>Satu malam, <span class="text-emas">banyak cerita</span>.</h2>
+          <div class="about-text reveal">
+            <!-- EDIT: paragraf 1 — TUJUAN acara -->
+            <p>
+              Malam Ulasan Ekspedisi bertujuan mengajak mahasiswa membahas game bukan hanya dari
+              keseruannya, tetapi juga dari cerita, seni, dan desainnya. Setiap game diulas secara
+              jujur oleh kelompok lalu didiskusikan bersama peserta.
+            </p>
+            <!-- EDIT: paragraf 2 — KEGIATAN acara -->
+            <p>
+              Kegiatan acara meliputi pembukaan, bedah alur cerita, pameran galeri, dan sesi ulasan
+              terbuka. Acara ditutup dengan pemungutan suara untuk menentukan game yang akan
+              diulas pada edisi berikutnya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         3. JADWAL — minimal tiga agenda (wajib)
+            PENTING: jangan ubah id="jam-pembukaan" (latihan 09.00 → 10.00).
+            Agenda kedua mulai 10.30 agar tetap konsisten setelah diubah.
+         ============================================================== -->
+    <section class="section" id="jadwal">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">✦ No.03 — Jadwal</p>
+          <h2 class="section__title" data-huruf>Susunan <span class="text-emas">acara</span>.</h2>
+          <p class="section__lead">Sabtu, 20 Februari 2027 · Pelabuhan Lumière (lokasi fiktif).</p>
+        </header>
 
         <ol class="schedule">
           <!-- Agenda 1 — JANGAN ubah id="jam-pembukaan" -->
           <li class="schedule__item reveal">
             <time class="schedule__time"><span id="jam-pembukaan">09.00</span></time>
             <div class="schedule__body">
-              <h3>Pembukaan &amp; Sambutan</h3>
-              <p>Registrasi ulang, sambutan panitia, dan pengenalan alur acara hari ini.</p>
+              <h3>Pembukaan Ekspedisi</h3>
+              <p>Registrasi ulang, sambutan panitia, dan pengenalan game yang diulas.</p>
             </div>
-            <span class="schedule__room">Aula Cakrawala</span>
+            <span class="schedule__room">Dermaga Utama</span>
           </li>
-
-          <!-- Agenda 2 — EDIT bebas -->
           <li class="schedule__item reveal">
             <time class="schedule__time">10.30</time>
             <div class="schedule__body">
-              <h3>Talkshow: Website Statis di Era Cloud</h3>
-              <p>Diskusi santai tentang hosting tanpa server sendiri bersama narasumber fiktif.</p>
+              <h3>Bedah Alur Cerita</h3>
+              <p>Membahas cerita Clair Obscur: Expedition 33 bab demi bab, tanpa spoiler besar.</p>
             </div>
-            <span class="schedule__room">Aula Cakrawala</span>
+            <span class="schedule__room">Dermaga Utama</span>
           </li>
-
-          <!-- Agenda 3 — EDIT bebas -->
           <li class="schedule__item reveal">
             <time class="schedule__time">13.00</time>
             <div class="schedule__body">
-              <h3>Workshop Git &amp; Deployment</h3>
-              <p>Praktik commit, push, dan menerbitkan website ke alamat pages.dev.</p>
+              <h3>Pameran Galeri</h3>
+              <p>Peserta melihat galeri ilustrasi dan berbagi momen favorit dari game.</p>
             </div>
-            <span class="schedule__room">Lab Nimbus 3.01</span>
+            <span class="schedule__room">Galeri Tepi Laut</span>
           </li>
-
-          <!-- Agenda 4 — EDIT bebas (boleh dihapus, minimal tetap 3 agenda) -->
           <li class="schedule__item reveal">
             <time class="schedule__time">15.00</time>
             <div class="schedule__body">
-              <h3>Pameran Proyek &amp; Penutupan</h3>
-              <p>Peserta menampilkan hasil karya, pengumuman proyek favorit, dan foto bersama.</p>
+              <h3>Ulasan Terbuka &amp; Penutupan</h3>
+              <p>Diskusi nilai akhir, lalu pemungutan suara game untuk edisi berikutnya.</p>
             </div>
-            <span class="schedule__room">Selasar Stratus</span>
+            <span class="schedule__room">Dermaga Utama</span>
           </li>
         </ol>
       </div>
@@ -265,85 +466,81 @@
 
 
     <!-- ==============================================================
-         4. PENYELENGGARA — nama penyelenggara fiktif, kode kelompok,
-            dan penjelasan bahwa situs adalah latihan (wajib)
-            + gambar 2 (wajib punya alt)
+         4. PENYELENGGARA — nama fiktif, kode kelompok, penjelasan latihan (wajib)
          ============================================================== -->
-    <section class="section" id="penyelenggara">
+    <section class="section section--gelap" id="penyelenggara">
       <div class="container org">
-        <figure class="media media--tall reveal" data-miring>
-          <!-- GAMBAR 2 — alt wajib diisi -->
-          <img src="images/penyelenggara-jaringan-awan.jpg"
-               alt="Ilustrasi jaringan titik-titik cahaya merah muda yang saling terhubung membentuk awan, dengan latar merah gelap."
-               width="1600" height="1000" loading="lazy">
-          <figcaption>Ilustrasi: jaringan yang membentuk awan.</figcaption>
-        </figure>
-
         <div class="org__body">
-          <p class="eyebrow reveal"><span class="eyebrow__diamond" aria-hidden="true"></span>Penyelenggara</p>
-
+          <p class="eyebrow reveal">✦ No.04 — Penyelenggara</p>
           <!-- EDIT: nama penyelenggara fiktif -->
-          <h2 class="section__title reveal" data-huruf>Himpunan Mahasiswa <span class="text-gradient">Awan Nusantara</span></h2>
+          <h2 class="section__title reveal" data-huruf>Klub <span class="text-emas">Ulasan Ekspedisi</span></h2>
 
           <dl class="org__facts reveal">
-            <div>
-              <dt>Penyelenggara</dt>
-              <dd>Himpunan Mahasiswa Awan Nusantara (fiktif)</dd>
-            </div>
-            <div>
-              <!-- EDIT: kode kelompok -->
-              <dt>Kode kelompok</dt>
-              <dd class="mono">K01</dd>
-            </div>
-            <div>
-              <dt>Mata kuliah</dt>
-              <dd>Komputasi Awan</dd>
-            </div>
+            <div><dt>Penyelenggara</dt><dd>Klub Ulasan Ekspedisi (fiktif)</dd></div>
+            <!-- EDIT: kode kelompok -->
+            <div><dt>Kode kelompok</dt><dd class="mono">K01</dd></div>
+            <div><dt>Mata kuliah</dt><dd>Komputasi Awan</dd></div>
           </dl>
 
-          <div class="notice reveal" role="note" data-miring>
-            <strong>Situs ini adalah latihan.</strong>
-            Website ini dibuat untuk Tugas Besar mata kuliah Komputasi Awan. Nama acara,
-            tanggal, lokasi, narasumber, dan penyelenggara bersifat fiktif. Tidak ada
-            pendaftaran, pembayaran, atau pengumpulan data pribadi di situs ini.
-          </div>
-
-          <!-- OPSIONAL: tim & peran. Tulis nama panggilan/username GitHub saja.
-               JANGAN tulis NIM, nomor telepon, atau data pribadi lain. -->
+          <!-- OPSIONAL: tim. Tulis nama panggilan/username GitHub saja, JANGAN NIM. -->
           <ul class="team reveal" aria-label="Tim pengelola">
             <li data-miring><span class="team__role">Repositori &amp; hosting</span><span class="team__name">Anggota 1</span></li>
-            <li data-miring><span class="team__role">Konten beranda &amp; tentang</span><span class="team__name">Anggota 2</span></li>
-            <li data-miring><span class="team__role">Jadwal &amp; penyelenggara</span><span class="team__name">Anggota 3</span></li>
+            <li data-miring><span class="team__role">Ulasan &amp; alur cerita</span><span class="team__name">Anggota 2</span></li>
+            <li data-miring><span class="team__role">Galeri &amp; tampilan</span><span class="team__name">Anggota 3</span></li>
             <li data-miring><span class="team__role">Pengujian &amp; dokumentasi</span><span class="team__name">Anggota 4</span></li>
           </ul>
+        </div>
+
+        <div class="notice reveal" role="note" data-miring>
+          <p class="notice__judul">✦ Situs ini adalah latihan</p>
+          <p>
+            Website ini dibuat untuk Tugas Besar mata kuliah Komputasi Awan. Nama acara, tanggal,
+            penyelenggara, dan jadwal bersifat fiktif. Lokasi "Pelabuhan Lumière" diambil dari dunia
+            fantasi game, bukan tempat nyata.
+          </p>
+          <p>
+            Situs ini tidak resmi dan tidak berafiliasi dengan Sandfall Interactive atau Kepler
+            Interactive. Nama game dan merek dagang milik pemiliknya masing-masing. Tidak ada
+            pendaftaran, pembayaran, atau pengumpulan data pribadi di situs ini.
+          </p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==============================================================
-       HUD kiri bawah: jam & hitung mundur (hanya layar lebar)
-       EDIT data-tanggal = hari acara (format: TAHUN-BULAN-HARI, jam 00:00 WIB). Samakan dengan tanggal di Beranda.
-       ============================================================== -->
+  <!-- Lightbox galeri (diisi oleh js/animasi.js) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gambar galeri" hidden>
+    <button class="lightbox__tutup" type="button" data-lb="tutup" aria-label="Tutup">✕</button>
+    <button class="lightbox__nav lightbox__nav--kiri" type="button" data-lb="prev" aria-label="Gambar sebelumnya">←</button>
+    <figure class="lightbox__isi">
+      <img id="lbGambar" src="" alt="">
+      <figcaption><span id="lbHitung" class="mono">01 / 06</span> <span id="lbJudul"></span></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--kanan" type="button" data-lb="next" aria-label="Gambar berikutnya">→</button>
+  </div>
+
+  <!-- HUD kiri bawah: jam & hitung mundur (layar lebar saja)
+       EDIT data-tanggal = hari acara, samakan dengan tanggal di Beranda -->
   <div class="hud" id="hud" data-tanggal="2027-02-20T00:00:00+07:00">
     <span class="hud__titik" aria-hidden="true"></span>
     <span class="hud__jam mono" id="hudJam"></span>
     <span class="hud__hitung" id="hudHitung"></span>
-    <span class="hud__kunci" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> pindah bagian</span>
+    <span class="hud__kunci" aria-hidden="true"><kbd>1</kbd>–<kbd>5</kbd> pindah bagian</span>
     <button class="hud__suara" id="tombolSuara" type="button" aria-pressed="false"><span>Suara: mati</span></button>
   </div>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>© 2027 CloudFest Kampus · Acara fiktif untuk latihan Tugas Besar Komputasi Awan.</p>
+      <p>© 2027 Klub Ulasan Ekspedisi · Acara fiktif untuk latihan Tugas Besar Komputasi Awan.</p>
       <p class="footer__links">
+        <button type="button" class="footer__intro" id="ulangIntro">Putar ulang intro</button>
         <a href="#beranda">Kembali ke atas ↑</a>
       </p>
     </div>
   </footer>
 
-  <!-- script.js = fungsi dasar (wajib), animasi.js = efek (opsional) -->
+  <!-- script.js = fungsi dasar (wajib), animasi.js = efek & interaksi (opsional) -->
   <script src="js/script.js" defer></script>
   <script src="js/animasi.js" defer></script>
 </body>
