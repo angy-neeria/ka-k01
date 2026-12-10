@@ -1,28 +1,16 @@
-/* =================================================================
-   animasi.js — semua efek animasi & interaksi (OPSIONAL)
-
-   Jika file ini dihapus, website tetap berfungsi normal.
-   Matikan efek yang tidak diinginkan lewat PENGATURAN di bawah:
-   ubah true → false, simpan, lalu muat ulang browser.
-
-   Efek otomatis mati untuk pengunjung yang mengaktifkan
-   "kurangi gerakan" (reduce motion) di sistem operasinya.
-   Efek berbasis mouse otomatis mati di ponsel/layar sentuh.
-   ================================================================= */
-
 var PENGATURAN = {
-  intro:         true,  // layar pembuka dengan tombol SKIP (sekali per kunjungan)
-  kelopak:       true,  // kelopak & debu emas melayang di beranda (menghindari mouse)
-  hurufAcak:     true,  // judul tersusun huruf demi huruf
-  transisiSapu:  true,  // panel diagonal menyapu layar saat pindah menu
-  pintasanAngka: true,  // tombol keyboard 1–5 untuk pindah bagian
-  kursorCahaya:  true,  // lingkaran cahaya mengikuti mouse
-  efekMiring:    true,  // gambar & kartu miring 3D mengikuti mouse
-  tombolMagnet:  true,  // tombol sedikit "tertarik" ke mouse
-  parallax:      true,  // lapisan latar bergerak pelan mengikuti mouse
-  barProgres:    true,  // garis progres scroll di atas layar
-  hud:           true,  // panel kecil kiri bawah: jam & hitung mundur
-  suara:         true,  // tombol suara (bunyi dibuat lewat kode, default MATI)
+  intro:         true,  
+  kelopak:       true,  
+  hurufAcak:     true,  
+  transisiSapu:  true,  
+  pintasanAngka: true,  
+  kursorCahaya:  true,  
+  efekMiring:    true,  
+  tombolMagnet:  true,  
+  parallax:      true,  
+  barProgres:    true,  
+  hud:           true,  
+  suara:         true, 
 };
 
 (function () {
@@ -46,10 +34,6 @@ var PENGATURAN = {
     return h >>> 0;
   }
 
-  /* ===============================================================
-     0. INTRO — tampil sekali per kunjungan (sessionStorage),
-        bisa dilewati (SKIP / Esc / klik) dan diputar ulang dari footer.
-     =============================================================== */
   var intro = document.getElementById("intro");
   var introSkip = document.getElementById("introSkip");
   var introTimer = null;
@@ -70,7 +54,7 @@ var PENGATURAN = {
   function putarIntro() {
     if (!intro || reduceMotion) return;
     intro.classList.remove("is-keluar");
-    // ulang animasi CSS di dalam intro
+  
     var isi = intro.querySelector(".intro__isi");
     var salinan = isi.cloneNode(true); isi.parentNode.replaceChild(salinan, isi);
     intro.classList.add("is-tampil");
@@ -89,14 +73,10 @@ var PENGATURAN = {
     if (PENGATURAN.intro && !baca("introSelesai")) putarIntro();
   }
 
-  /* ===============================================================
-     1. HURUF ACAK — judul dipecah per huruf, huruf mulai dari posisi
-        acak lalu tersusun rapi saat judul terlihat.
-        Dipakai pada elemen ber-atribut data-huruf.
-     =============================================================== */
+ 
   function pecahHuruf(el) {
     var label = el.textContent.replace(/\s+/g, " ").trim();
-    el.setAttribute("aria-label", label);           // pembaca layar tetap membaca utuh
+    el.setAttribute("aria-label", label);           
     var urutan = 0;
 
     function proses(node) {
@@ -130,7 +110,6 @@ var PENGATURAN = {
     }
     proses(el);
 
-    // huruf di dalam teks emas bergradasi: tiap huruf memotong bagian gradasinya sendiri
     el.querySelectorAll(".text-emas").forEach(function (g) {
       g.classList.add("is-split");
       var chars = g.querySelectorAll(".ch");
@@ -145,10 +124,7 @@ var PENGATURAN = {
     document.querySelectorAll("[data-huruf]").forEach(pecahHuruf);
   }
 
-  /* ===============================================================
-     2. TRANSISI SAPU — saat menu diklik, tiga panel diagonal menyapu
-        layar; halaman berpindah ketika layar tertutup.
-     =============================================================== */
+
   var sapu = document.getElementById("sapu");
   var sapuLabel = document.getElementById("sapuLabel");
   var sedangSapu = false;
@@ -162,7 +138,7 @@ var PENGATURAN = {
       var y = target.getBoundingClientRect().top + window.scrollY - (hash === "#beranda" ? 0 : navH + 12);
       var tujuan = hash === "#beranda" ? 0 : y;
       try { window.scrollTo({ top: tujuan, behavior: "instant" }); }
-      catch (err) { window.scrollTo(0, tujuan); }          // browser lama
+      catch (err) { window.scrollTo(0, tujuan); }          
       if (history.replaceState) history.replaceState(null, "", hash);
       target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
@@ -175,9 +151,9 @@ var PENGATURAN = {
     sedangSapu = true;
     bunyi(520);
     sapuLabel.textContent = namaBagian || "";
-    sapu.classList.remove("jalan"); void sapu.offsetWidth;   // ulang animasi
+    sapu.classList.remove("jalan"); void sapu.offsetWidth;   
     sapu.classList.add("jalan");
-    setTimeout(lompat, 1200);                                  // saat layar tertutup
+    setTimeout(lompat, 1200);                                  
     setTimeout(function () { sapu.classList.remove("jalan"); sedangSapu = false; }, 3200);
   }
 
@@ -191,9 +167,7 @@ var PENGATURAN = {
     });
   });
 
-  /* ===============================================================
-     3. PINTASAN KEYBOARD — tekan 1, 2, 3, 4 untuk pindah bagian
-     =============================================================== */
+
   if (PENGATURAN.pintasanAngka) {
     var menuLinks = document.querySelectorAll(".nav__menu a");
     document.addEventListener("keydown", function (e) {
@@ -209,10 +183,7 @@ var PENGATURAN = {
     });
   }
 
-  /* ===============================================================
-     4. SUARA — bunyi "klik" lembut dibuat langsung oleh browser
-        (Web Audio API), jadi tidak perlu file audio. Default MATI.
-     =============================================================== */
+
   var audioCtx = null, suaraAktif = false;
   var tombolSuara = document.getElementById("tombolSuara");
 
@@ -248,10 +219,6 @@ var PENGATURAN = {
     }
   }
 
-  /* ===============================================================
-     5. HUD — jam & hitung mundur menuju acara
-        Tanggal acara dibaca dari atribut data-tanggal di index.html.
-     =============================================================== */
   var hud = document.getElementById("hud");
   if (hud) {
     if (!PENGATURAN.hud) { hud.hidden = true; }
@@ -275,9 +242,6 @@ var PENGATURAN = {
     }
   }
 
-  /* ===============================================================
-     6. BAR PROGRES SCROLL
-     =============================================================== */
   var bar = document.getElementById("barProgres");
   if (bar) {
     if (!PENGATURAN.barProgres) bar.hidden = true;
@@ -292,12 +256,7 @@ var PENGATURAN = {
     }
   }
 
-  /* ===============================================================
-     7. EFEK MOUSE: kursor cahaya, miring 3D, tombol magnet, parallax
-        (hanya di perangkat dengan mouse)
-     =============================================================== */
   if (gerakMouse) {
-    // --- kursor cahaya ---
     var kursor = document.getElementById("kursor");
     if (kursor && PENGATURAN.kursorCahaya) {
       document.body.classList.add("kursor-on");
@@ -314,7 +273,6 @@ var PENGATURAN = {
       })();
     }
 
-    // --- miring 3D mengikuti mouse ---
     if (PENGATURAN.efekMiring) {
       document.querySelectorAll("[data-miring]").forEach(function (el) {
         el.addEventListener("pointermove", function (e) {
@@ -335,7 +293,7 @@ var PENGATURAN = {
       });
     }
 
-    // --- tombol magnet ---
+  
     if (PENGATURAN.tombolMagnet) {
       document.querySelectorAll(".btn").forEach(function (b) {
         b.addEventListener("pointermove", function (e) {
@@ -348,7 +306,7 @@ var PENGATURAN = {
       });
     }
 
-    // --- parallax lapisan latar ---
+   
     var lapisan = document.querySelectorAll("[data-parallax]");
     if (PENGATURAN.parallax && lapisan.length) {
       var px = 0, py = 0;
@@ -364,16 +322,11 @@ var PENGATURAN = {
     }
   }
 
-  /* ===============================================================
-     8. KELOPAK & DEBU EMAS DI BERANDA (canvas)
-        Kelopak jatuh pelan sambil berputar, debu emas berkelip.
-        Partikel menjauh dari mouse.
-     =============================================================== */
   var canvas = document.getElementById("heroCanvas");
   if (!PENGATURAN.kelopak || !canvas || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
 
-  // Warna kelopak & debu (R, G, B). Ubah jika warna aksen di CSS diganti.
+  
   var WARNA_KELOPAK = [[168, 50, 58], [201, 84, 92], [239, 230, 210], [122, 29, 36]];
   var WARNA_DEBU = [241, 217, 160];
 
@@ -410,7 +363,7 @@ var PENGATURAN = {
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
-    ctx.scale(1, 0.55 + 0.45 * Math.sin(p.goyang));   // efek kelopak berputar 3D
+    ctx.scale(1, 0.55 + 0.45 * Math.sin(p.goyang));   
     ctx.beginPath();
     ctx.moveTo(-p.r, 0);
     ctx.quadraticCurveTo(0, -p.r * 0.9, p.r, 0);
@@ -434,7 +387,7 @@ var PENGATURAN = {
       p.y += p.vy * k;
       p.rot += p.vr * k;
 
-      if (adaMouse) {                              // menjauh dari mouse
+      if (adaMouse) {                             
         var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
         if (d2 < 22000) { var f = (1 - d2 / 22000) * 2.2 * k; var d = Math.sqrt(d2) || 1; p.x += dx / d * f; p.y += dy / d * f; }
       }

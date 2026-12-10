@@ -1,24 +1,8 @@
-/* =================================================================
-   script.js — fungsi DASAR website (wajib)
-
-   1. Menu ponsel
-   2. Navigasi berubah saat scroll
-   3. Menu aktif + menandai bagian yang dilihat
-   4. Animasi muncul saat scroll
-   5. Pilih game (kartu) → tampilkan detail game
-   6. Tab Ulasan / Galeri / Alur Cerita
-   7. Lightbox galeri (← → Esc)
-
-   Tanpa JavaScript, semua detail game & semua tab tetap tampil berurutan,
-   dan gambar galeri terbuka sebagai file biasa.
-   ================================================================= */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-
-  /* ---------- 1. Menu ponsel ---------- */
   var toggle = document.getElementById("menuToggle");
   var menu = document.getElementById("menu");
   function setMenu(open) {
@@ -30,14 +14,11 @@
     toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
     $all("a", menu).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   }
-
-  /* ---------- 2. Navigasi saat scroll ---------- */
   var nav = document.getElementById("nav");
   function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 24); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 3. Menu aktif ---------- */
   var links = $all(".nav__menu a");
   if ("IntersectionObserver" in window) {
     var so = new IntersectionObserver(function (entries) {
@@ -49,8 +30,6 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     $all("main > section[id]").forEach(function (s) { so.observe(s); });
   }
-
-  /* ---------- 4. Animasi muncul ---------- */
   function tandaiTerlihat(el) { el.classList.add("is-visible"); }
   var reveals = $all(".reveal");
   if (!("IntersectionObserver" in window) || reduceMotion) {
@@ -63,18 +42,14 @@
     }, { threshold: 0.12 });
     reveals.forEach(function (el) { ro.observe(el); });
   }
-
-  // Lingkaran nilai terisi saat terlihat
   function isiNilai(root) {
     $all(".nilai", root).forEach(function (n) {
       requestAnimationFrame(function () { n.classList.add("is-isi"); });
     });
   }
 
-  /* ---------- 5. Pilih game ---------- */
   var kartu = $all(".kartu-game");
   var detail = $all(".detail-game");
-
   function pilihGame(id, gulir) {
     var target = document.getElementById("detail-" + id);
     if (!target) return;
@@ -95,11 +70,8 @@
     });
   });
 
-  // awal: tampilkan game yang ditandai aria-selected="true"
   var awal = kartu.filter(function (k) { return k.getAttribute("aria-selected") === "true"; })[0] || kartu[0];
   if (awal) pilihGame(awal.getAttribute("data-game"), false);
-
-  /* ---------- 6. Tab Ulasan / Galeri / Alur ---------- */
   detail.forEach(function (d) {
     var tombol = $all(".tab__btn", d);
     var panel = $all(".panel", d);
@@ -113,7 +85,6 @@
     }
     tombol.forEach(function (t, i) {
       t.addEventListener("click", function () { buka(t.getAttribute("data-tab")); });
-      // panah kiri/kanan berpindah tab
       t.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         var j = (i + (e.key === "ArrowRight" ? 1 : tombol.length - 1)) % tombol.length;
@@ -124,7 +95,6 @@
     if (awalTab) buka(awalTab.getAttribute("data-tab"));
   });
 
-  /* ---------- 7. Lightbox galeri ---------- */
   var lb = document.getElementById("lightbox");
   if (!lb) return;
   var lbImg = document.getElementById("lbGambar");

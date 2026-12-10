@@ -4,33 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- EDIT: judul tab browser & deskripsi singkat -->
-  <title>Malam Ulasan Ekspedisi 2027 — Hub Review Game (Acara Fiktif)</title>
+  <title>Game Review  — Hub Review Game (Acara Fiktif)</title>
   <meta name="description"
     content="Website latihan Tugas Besar Komputasi Awan: acara fiktif Malam Ulasan Ekspedisi, hub review game dengan ulasan, galeri, dan alur cerita.">
   <meta name="theme-color" content="#0a0809">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-
-  <!-- Font Google Fonts (lisensi SIL Open Font License) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
-
   <a class="skip-link" href="#game">Lewati ke daftar game</a>
-
-  <!-- ==============================================================
-       INTRO (bisa dilewati dengan tombol SKIP; tampil sekali per kunjungan)
-       Hapus blok ini jika tidak ingin ada intro.
-       ============================================================== -->
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro__isi">
       <p class="intro__kecil">Acara Fiktif · Kode K01</p>
@@ -39,8 +28,6 @@
     </div>
     <button class="intro__skip" id="introSkip" type="button" tabindex="-1">SKIP ✦</button>
   </div>
-
-  <!-- LAPISAN EFEK (dekorasi, dikendalikan js/animasi.js) -->
   <div class="latar" aria-hidden="true">
     <div class="latar__cahaya latar__cahaya--1" data-parallax="40"></div>
     <div class="latar__cahaya latar__cahaya--2" data-parallax="-30"></div>
@@ -54,18 +41,12 @@
     <span class="sapu__label" id="sapuLabel"></span>
   </div>
   <div class="kursor" id="kursor" aria-hidden="true"></div>
-
-  <!-- ==============================================================
-       NAVIGASI — empat menu wajib (Beranda, Tentang, Jadwal,
-       Penyelenggara) + menu Game. href="#..." = id section.
-       ============================================================== -->
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a class="brand" href="#beranda" aria-label="Malam Ulasan Ekspedisi, kembali ke beranda">
         <img src="images/favicon.svg" alt="" width="28" height="28">
         <span>Ulasan<em>Ekspedisi</em></span>
       </a>
-
       <nav class="nav__menu" id="menu" aria-label="Menu utama">
         <a href="#beranda">Beranda</a>
         <a href="#game">Game</a>
@@ -73,9 +54,7 @@
         <a href="#jadwal">Jadwal</a>
         <a href="#penyelenggara">Penyelenggara</a>
       </nav>
-
       <a class="btn btn--small nav__cta" href="#jadwal">Lihat Jadwal</a>
-
       <button class="nav__toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span>
       </button>
@@ -83,11 +62,6 @@
   </header>
 
   <main>
-
-    <!-- ==============================================================
-         1. BERANDA — nama acara, tanggal, lokasi fiktif, deskripsi,
-            tombol menuju jadwal (wajib)
-         ============================================================== -->
     <section class="hero" id="beranda">
       <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero__sinar" aria-hidden="true"></div>
@@ -129,7 +103,6 @@
       <p class="hero__scroll" aria-hidden="true">Gulir ✦</p>
     </section>
 
-    <!-- Pita berjalan (dekorasi). Grup kedua = salinan grup pertama. -->
     <div class="pita" aria-hidden="true">
       <div class="pita__jalur">
         <div class="pita__grup"><span>Ulasan</span><span>Galeri</span><span>Alur
@@ -140,16 +113,6 @@
     </div>
 
 
-    <!-- ==============================================================
-         GAME — pilih game, lalu lihat Ulasan / Galeri / Alur Cerita.
-
-         CARA MENAMBAH GAME BARU:
-         1. Salin satu <button class="kartu-game"> di daftar, ganti
-            data-game="nama-game", judul, genre, dan gambar sampul.
-         2. Salin satu <article class="detail-game"> di bawahnya,
-            ganti id="detail-nama-game" (harus "detail-" + data-game).
-         3. Hapus atribut "disabled" dan label "Segera" pada kartu.
-         ============================================================== -->
     <section class="section" id="game">
       <div class="container">
         <header class="section__head reveal">
@@ -203,9 +166,7 @@
         </div>
 
 
-        <!-- ============================================================
-             DETAIL GAME: Clair Obscur: Expedition 33
-             ============================================================ -->
+    
         <article class="detail-game" id="detail-clair-obscur" role="tabpanel" aria-label="Clair Obscur: Expedition 33">
 
           <header class="detail-game__head">
@@ -238,7 +199,6 @@
               </div>
 
               <div class="ulasan__teks">
-                <!-- EDIT: ulasan kelompok. Teks di bawah hanya CONTOH, tulis ulang dengan pendapat kalian. -->
                 <p class="ulasan__contoh">Contoh ulasan — ganti dengan pendapat kelompok.</p>
                 <p>
                   Menurut kelompok kami, Clair Obscur: Expedition 33 adalah salah satu JRPG turn-based
@@ -306,11 +266,7 @@
             </div>
           </div>
 
-          <!-- ---------- TAB: GALERI ----------
-               Klik gambar untuk memperbesar (← → untuk pindah, Esc untuk tutup).
-               Gambar di bawah adalah screenshot game Clair Obscur: Expedition 33
-               (© Sandfall Interactive / Kepler Interactive), dipakai untuk
-               keperluan ulasan. Sumber dicatat di README. -->
+      
           <div class="panel" data-panel="galeri" role="tabpanel">
             <h4 class="panel__judul">Galeri</h4>
             <p class="panel__catatan">Screenshot dari game Clair Obscur: Expedition 33. © Sandfall Interactive, dipakai
@@ -361,9 +317,7 @@
             </div>
           </div>
 
-          <!-- ---------- TAB: ALUR CERITA ----------
-               Ringkasan ditulis sendiri, tanpa spoiler besar.
-               Bagian bertanda spoiler disembunyikan dalam <details>. -->
+         
           <div class="panel" data-panel="alur" role="tabpanel">
             <h4 class="panel__judul">Alur Cerita</h4>
             <ol class="alur">
@@ -406,7 +360,7 @@
                 <span class="alur__no">Bab 05</span>
                 <details>
                   <summary>Bagian berikutnya mengandung spoiler — klik untuk membuka</summary>
-                  <!-- EDIT: tulis ringkasan lanjutan dengan kata-kata kelompok sendiri -->
+                  <!-- Isi Spoiler disini -->
                   <p>Di balik monolit, terungkap bahwa seluruh dunia Lumière sebenarnya
                      hanyalah dunia lukisan di dalam kanvas ciptaan mendiang Verso. 
                      Paintress ternyata adalah Aline, ibu Verso yang tenggelam dalam 
@@ -416,16 +370,16 @@
                      Di akhir cerita, Maelle—yang ternyata wujud lain dari Alicia, 
                      adik Verso—harus memilih antara mempertahankan dunia lukisan demi 
                      menyelamatkan teman-temannya, atau menghancurkannya agar keluarganya 
-                     bisa merelakan kepergian Verso.</p>
+                     bisa merelakan kepergian Verso. <br> <br> 1. Ending Maelle (A Life to Paint):
+Alicia menolak kembali ke dunia nyata yang penuh rasa sakit dan memilih menetap selamanya di dalam kanvas. Ia melukis kembali Gustave dan semua orang yang telah tiada agar hidup bahagia, sambil memaksa Verso versi lukisan terus hidup untuk menemaninya, sementara tubuh fisik Alicia perlahan sekarat di dunia nyata. <br> <br> 2. Ending Verso (A Life to Love):
+Verso versi lukisan mengalahkan Alicia, meyakinkan sisa jiwa kecil Verso yang asli untuk berhenti melukis, dan menghancurkan kanvas dari dalam. Seluruh dunia Lumière beserta penghuninya sirna dengan damai, memulangkan Alicia ke dunia nyata di mana keluarga Dessendre akhirnya berkumpul di makam Verso untuk berdamai dengan duka dan melanjutkan hidup.</p>
                 </details>
               </li>
             </ol>
           </div>
         </article>
 
-        <!-- ============================================================
-             DETAIL GAME: Elden Ring
-             ============================================================ -->
+
         <article class="detail-game" id="detail-elden-ring" role="tabpanel" aria-label="Elden Ring" hidden>
 
           <header class="detail-game__head">
@@ -458,7 +412,6 @@
               </div>
 
               <div class="ulasan__teks">
-                <!-- EDIT: ulasan kelompok. Teks di bawah hanya CONTOH, tulis ulang dengan pendapat kalian. -->
                 <p class="ulasan__contoh">Ulasan Menurut Kelompok Kami.</p>
                 <p>
                   Menurut kelompok kami, Elden Ring merupakan salah satu game RPG
@@ -544,11 +497,7 @@
             </div>
           </div>
 
-          <!-- ---------- TAB: GALERI ----------
-               Klik gambar untuk memperbesar (← → untuk pindah, Esc untuk tutup).
-               Gambar di bawah adalah screenshot resmi Elden Ring dari halaman
-               Steam (© FromSoftware / Bandai Namco), dipakai untuk keperluan
-               ulasan. Sumber dicatat di README. -->
+         
           <div class="panel" data-panel="galeri" role="tabpanel">
             <h4 class="panel__judul">Galeri</h4>
             <p class="panel__catatan">Screenshot resmi Elden Ring dari halaman Steam. © FromSoftware / Bandai Namco,
@@ -646,7 +595,7 @@
                 <span class="alur__no">Bab 05</span>
                 <details>
                   <summary>Bagian berikutnya mengandung spoiler — klik untuk membuka</summary>
-                  <!-- EDIT: tulis ringkasan lanjutan dengan kata-kata kelompok sendiri -->
+                  <!-- Isi Spoiler disini -->
                   <p> Setelah berhasil mengumpulkan Great Rune dan menghadapi berbagai
                     penguasa di Lands Between, Tarnished akhirnya mendekati Erdtree
                     untuk mencapai tujuannya menjadi Elden Lord. Namun, perjalanan
@@ -655,7 +604,7 @@
                     Pada akhirnya, pemain dihadapkan pada pilihan yang menentukan
                     masa depan Lands Between. Pilihan tersebut menghasilkan beberapa
                     kemungkinan akhir cerita yang berbeda, tergantung pada keputusan
-                    dan perjalanan yang telah dilakukan pemain.</p>
+                    dan perjalanan yang telah dilakukan pemain. </p>
                 </details>
               </li>
             </ol>
@@ -666,9 +615,7 @@
     </section>
 
 
-    <!-- ==============================================================
-         2. TENTANG — dua paragraf: tujuan & kegiatan acara (wajib)
-         ============================================================== -->
+
     <section class="section section--gelap" id="tentang">
       <div class="container split">
         <aside class="split__side reveal">
@@ -684,7 +631,7 @@
               keseruannya, tetapi juga dari cerita, seni, dan desainnya. Setiap game diulas secara
               jujur oleh kelompok lalu didiskusikan bersama peserta.
             </p>
-            <!-- EDIT: paragraf 2 — KEGIATAN acara -->
+            <!-- EDIT: paragraf 2 — KEGIATAN -->
             <p>
               Kegiatan acara meliputi pembukaan, bedah alur cerita, pameran galeri, dan sesi ulasan
               terbuka. Acara ditutup dengan pemungutan suara untuk menentukan game yang akan
@@ -696,11 +643,6 @@
     </section>
 
 
-    <!-- ==============================================================
-         3. JADWAL — minimal tiga agenda (wajib)
-            PENTING: jangan ubah id="jam-pembukaan" (latihan 09.00 → 10.00).
-            Agenda kedua mulai 10.30 agar tetap konsisten setelah diubah.
-         ============================================================== -->
     <section class="section" id="jadwal">
       <div class="container">
         <header class="section__head reveal">
@@ -748,9 +690,7 @@
     </section>
 
 
-    <!-- ==============================================================
-         4. PENYELENGGARA — nama fiktif, kode kelompok, penjelasan latihan (wajib)
-         ============================================================== -->
+    
     <section class="section section--gelap" id="penyelenggara">
       <div class="container org">
         <div class="org__body">
@@ -776,14 +716,14 @@
 
           <!-- OPSIONAL: tim. Tulis nama panggilan/username GitHub saja, JANGAN NIM. -->
           <ul class="team reveal" aria-label="Tim pengelola">
-            <li data-miring><span class="team__role">Repositori &amp; hosting</span><span class="team__name">Anggota
-                1</span></li>
-            <li data-miring><span class="team__role">Ulasan &amp; alur cerita</span><span class="team__name">Anggota
-                2</span></li>
-            <li data-miring><span class="team__role">Galeri &amp; tampilan</span><span class="team__name">Anggota
-                3</span></li>
-            <li data-miring><span class="team__role">Pengujian &amp; dokumentasi</span><span class="team__name">Anggota
-                4</span></li>
+            <li data-miring><span class="team__role">Repositori &amp; hosting</span><span class="team__name">ALFANIN RAHADIAN
+                </span></li>
+            <li data-miring><span class="team__role">Ulasan &amp; alur cerita</span><span class="team__name">Rafi Andrufaly <br> Hary Khartiko Setiawan <br> Jonathan Gracio
+                </span></li>
+            <li data-miring><span class="team__role">Galeri &amp; tampilan</span><span class="team__name">Nur Akbar Sulaiman <br> ALFANIN RAHADIAN
+                </span></li>
+            <li data-miring><span class="team__role">Pengujian &amp; dokumentasi</span><span class="team__name">Agung Hendra Purnama <br> Jason Allen Cheung <br> Muhammad Ramadhan Aldicky
+                </span></li>
           </ul>
         </div>
 
@@ -805,7 +745,7 @@
 
   </main>
 
-  <!-- Lightbox galeri (diisi oleh js/animasi.js) -->
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gambar galeri" hidden>
     <button class="lightbox__tutup" type="button" data-lb="tutup" aria-label="Tutup">✕</button>
     <button class="lightbox__nav lightbox__nav--kiri" type="button" data-lb="prev"
@@ -818,8 +758,6 @@
       aria-label="Gambar berikutnya">→</button>
   </div>
 
-  <!-- HUD kiri bawah: jam & hitung mundur (layar lebar saja)
-       EDIT data-tanggal = hari acara, samakan dengan tanggal di Beranda -->
   <div class="hud" id="hud" data-tanggal="2027-02-20T00:00:00+07:00">
     <span class="hud__titik" aria-hidden="true"></span>
     <span class="hud__jam mono" id="hudJam"></span>
@@ -838,7 +776,6 @@
     </div>
   </footer>
 
-  <!-- script.js = fungsi dasar (wajib), animasi.js = efek & interaksi (opsional) -->
   <script src="js/script.js" defer></script>
   <script src="js/animasi.js" defer></script>
 </body>
