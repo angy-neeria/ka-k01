@@ -38,12 +38,14 @@ ka-k01/
 │   ├── js/animasi.js             ← efek (intro, kelopak, kursor, dll.) — opsional
 │   └── images/
 │       ├── favicon.svg
-│       ├── sampul-clair-obscur.jpg
-│       └── galeri/01-…06-*.jpg
+│       ├── clair-obscur-logo.png
+│       ├── galeri/01-…06-*.png   ← screenshot game Clair Obscur: Expedition 33
+│       ├── elden-ring-sampul.jpg
+│       └── galeri-elden-ring/01-…06-*.jpg   ← screenshot resmi Elden Ring (Steam)
 ├── docs/
 │   ├── hasil-uji.csv
 │   ├── kontribusi.csv
-│   └── sumber-gambar/buat-gambar.py   ← skrip pembuat semua gambar
+│   └── sumber-gambar/buat-gambar.py   ← skrip pembuat gambar ilustrasi lama (tidak dipakai lagi)
 ├── README.md
 └── .gitignore
 ```
@@ -123,13 +125,16 @@ semua isi tetap tampil berurutan.
 | Aset | Sumber | Izin |
 |---|---|---|
 | HTML/CSS/JS | Dibuat untuk kelompok ini dengan bantuan AI (Claude), lalu disesuaikan kelompok | Bebas dipakai & diubah kelompok |
-| Gambar galeri, sampul, favicon | Dibuat lewat kode (`docs/sumber-gambar/buat-gambar.py`): lukisan abstrak, tanpa karakter/logo game | Karya sendiri |
+| Favicon | Dibuat sendiri (SVG) | Karya sendiri |
+| Sampul (`clair-obscur-logo.png`) dan galeri (`galeri/01–06-*.png`) | Screenshot / gambar promosi game Clair Obscur: Expedition 33 | © Sandfall Interactive / Kepler Interactive — dipakai untuk keperluan ulasan |
+| Sampul (`elden-ring-sampul.jpg`) dan galeri (`galeri-elden-ring/01–06-*.jpg`) | Gambar resmi dari halaman Steam Elden Ring (store.steampowered.com/app/1245620) | © FromSoftware / Bandai Namco Entertainment — dipakai untuk keperluan ulasan |
 | Font Cormorant Garamond, Manrope, JetBrains Mono | Google Fonts | SIL Open Font License 1.1 |
 | Inspirasi tata letak (intro SKIP, label No.01, lightbox bernomor, pita berjalan) | Website portofolio sun.youpaspace.com | Hanya ide; tidak ada kode/aset yang disalin |
 | Inspirasi efek (transisi sapu, huruf acak, parallax) | github.com/Numal400/Persona_style_portfolio | Hanya ide; tidak ada kode/aset yang disalin |
 | Fakta game (pengembang, rilis, platform, penghargaan, premis cerita) | Wikipedia, Giant Bomb, Engadget, Epic Games Store News | Diringkas dengan kata-kata sendiri |
 
 *Clair Obscur: Expedition 33* adalah milik Sandfall Interactive dan Kepler Interactive.
+*Elden Ring* adalah milik FromSoftware dan Bandai Namco Entertainment.
 Situs ini tidak resmi dan tidak berafiliasi dengan mereka. Jika kelompok menambahkan
 screenshot game, tulis sumbernya di tabel ini dan di keterangan gambar.
 
