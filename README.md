@@ -24,7 +24,7 @@ ka-k01/
 │   ├── js/animasi.js             
 │   └── images/
 │       ├── favicon.svg
-│       ├── clair-obscur-logo.png
+│       ├── logo.gif
 │       ├── galeri/01-…06-*.png   
 │       ├── elden-ring-sampul.jpg
 │       └── galeri-elden-ring/01-…06-*.jpg   
