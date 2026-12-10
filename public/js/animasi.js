@@ -177,8 +177,8 @@ var PENGATURAN = {
     sapuLabel.textContent = namaBagian || "";
     sapu.classList.remove("jalan"); void sapu.offsetWidth;   // ulang animasi
     sapu.classList.add("jalan");
-    setTimeout(lompat, 380);                                  // saat layar tertutup
-    setTimeout(function () { sapu.classList.remove("jalan"); sedangSapu = false; }, 900);
+    setTimeout(lompat, 1200);                                  // saat layar tertutup
+    setTimeout(function () { sapu.classList.remove("jalan"); sedangSapu = false; }, 3200);
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -308,7 +308,7 @@ var PENGATURAN = {
       });
       (function gerakKursor() {
         kx += (mouse.x - kx) * 0.18; ky += (mouse.y - ky) * 0.18;
-        kursor.style.transform = "translate(" + kx + "px," + ky + "px)";
+        kursor.style.translate = kx + "px " + ky + "px";
         kursor.style.opacity = mouse.ada ? 1 : 0;
         requestAnimationFrame(gerakKursor);
       })();

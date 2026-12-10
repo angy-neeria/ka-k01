@@ -461,12 +461,12 @@ body[data-bagian="penyelenggara"] .latar__cahaya--2 { background-color: var(--ca
 .sapu__panel--3 { background: var(--merah); }
 .sapu__panel--2 { background: var(--emas); }
 .sapu__panel--1 { background: #070606; }
-.sapu.jalan .sapu__panel { animation: sapuLewat .82s cubic-bezier(.77,0,.18,1) forwards; }
-.sapu.jalan .sapu__panel--2 { animation-delay: .05s; }
-.sapu.jalan .sapu__panel--1 { animation-delay: .1s; }
+.sapu.jalan .sapu__panel { animation: sapuLewat 2s cubic-bezier(.77,0,.18,1) forwards; }
+.sapu.jalan .sapu__panel--2 { animation-delay: .12s; }
+.sapu.jalan .sapu__panel--1 { animation-delay: .24s; }
 @keyframes sapuLewat { 0% { transform: translateX(-140%) skewX(-18deg); } 42%, 58% { transform: translateX(0) skewX(-18deg); } 100% { transform: translateX(140%) skewX(-18deg); } }
 .sapu__label { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-judul); font-style: italic; font-size: clamp(40px, 8vw, 96px); font-weight: 600; color: var(--emas-terang); opacity: 0; }
-.sapu.jalan .sapu__label { animation: labelKedip .82s linear .1s forwards; }
+.sapu.jalan .sapu__label { animation: labelKedip 2s linear .24s forwards; }
 @keyframes labelKedip { 0%, 38% { opacity: 0; letter-spacing: .3em; } 50% { opacity: 1; letter-spacing: .02em; } 60% { opacity: 1; } 70%, 100% { opacity: 0; } }
 
 /* Kursor */
