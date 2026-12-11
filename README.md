@@ -1,7 +1,8 @@
 Kelompok GBC
 
 | Repositori | https://github.com/angy-neeria/ka-k01 |
-| URL produksi | https://NAMA-PROYEK.pages.dev |
+
+| URL produksi | https://k01-empyrya.m4413165.workers.dev/#game |
 
 Anggota:
 - Alfanin Rahadian Ihza Radjendra
