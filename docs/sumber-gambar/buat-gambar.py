@@ -1,11 +1,3 @@
-"""
-buat-gambar.py — membuat semua gambar website lewat kode (karya sendiri).
-Gaya: lukisan abstrak "terang-gelap" (chiaroscuro). TIDAK memuat karakter,
-logo, atau aset dari game mana pun.
-
-Tidak wajib dijalankan. Butuh Python 3 + numpy + Pillow. Dari akar repo:
-    python3 docs/sumber-gambar/buat-gambar.py public/images
-"""
 import sys, os
 import numpy as np
 from PIL import Image, ImageFilter
@@ -78,7 +70,7 @@ MERAH = ["#7a1d24", "#a8323a", "#4a0f16"]
 GADING = ["#efe6d2", "#d8cbb0"]
 BIRU = ["#1d2b44", "#2f4766", "#0e1626"]
 
-# 1. Senja di pelabuhan — langit hangat, matahari rendah, laut goresan
+
 r = np.random.default_rng(1)
 img = gradien("#120b10", "#05060a")
 img = bulatan(img, W * .62, H * .48, 900, "#5a2418", .55)
@@ -88,7 +80,7 @@ img = sapuan(img, r, 900, BIRU + ["#3a2a2e"] + EMAS[:1], panjang=(60, 260), teba
 img = sapuan(img, r, 160, EMAS, panjang=(30, 140), tebal=(1.5, 4), area=((W * .4, W * .85), (H * .52, H * .8)), sudut=lambda x, y, r: r.normal(0, .03), alpha=(.2, .6))
 selesai(img, "galeri/01-senja-pelabuhan.jpg", rng=r)
 
-# 2. Kelopak gugur — pusaran kelopak merah & gading di atas gelap
+
 r = np.random.default_rng(2)
 img = gradien("#0b0709", "#140a0d")
 img = bulatan(img, W * .3, H * .35, 700, "#3a1218", .7)
@@ -102,7 +94,7 @@ for k in range(5):
 img = kelopak(img, r, 140, GADING + EMAS, ukuran=(3, 8), alpha=(.3, .8))
 selesai(img, "galeri/02-kelopak-gugur.jpg", rng=r)
 
-# 3. Kanvas retak — retakan emas bercabang di atas cat gelap
+
 r = np.random.default_rng(3)
 img = gradien("#0c0b10", "#0a0809")
 img = sapuan(img, r, 500, ["#1a1620", "#241c22", "#14121a", "#2c2228"], panjang=(100, 400), tebal=(12, 40), alpha=(.1, .35))
@@ -125,7 +117,7 @@ img = img + rgb("#d9b46a") * (mg * 1.4)[..., None]
 img = bulatan(img, W * .5, H * .5, 160, "#fff3d6", .5, .5)
 selesai(img, "galeri/03-kanvas-retak.jpg", rng=r, cahaya=.35)
 
-# 4. Terang dan gelap (chiaroscuro) — bola berbayang dengan cahaya samping keras
+
 r = np.random.default_rng(4)
 img = gradien("#08070a", "#040305")
 img = sapuan(img, r, 250, ["#141018", "#1c1418"], panjang=(150, 500), tebal=(20, 60), alpha=(.05, .2))
@@ -141,7 +133,6 @@ img = bulatan(img, cx + 40, cy + R * 1.02, 420, "#000000", .7)
 img = sapuan(img, r, 60, EMAS + GADING, panjang=(200, 700), tebal=(1, 3), area=((0, W * .45), (0, H * .5)), sudut=lambda x, y, r: .55 + r.normal(0, .05), alpha=(.03, .1))
 selesai(img, "galeri/04-terang-gelap.jpg", rng=r, cahaya=.2)
 
-# 5. Ombak cat — goresan bergelombang biru tua & emas
 r = np.random.default_rng(5)
 img = gradien("#070a12", "#0c1220")
 for band in range(14):
@@ -151,7 +142,7 @@ for band in range(14):
 img = bulatan(img, W * .8, H * .18, 120, "#efe6d2", .8, .7)
 selesai(img, "galeri/05-ombak-cat.jpg", rng=r)
 
-# 6. Debu emas — awan partikel emas berpusar
+
 r = np.random.default_rng(6)
 img = gradien("#06050a", "#0b0810")
 img = bulatan(img, W * .5, H * .5, 650, "#2a1a10", .8)
@@ -165,7 +156,7 @@ acc = np.asarray(Image.fromarray(np.clip(acc * 120, 0, 255).astype(np.uint8)).fi
 img = img + rgb("#f1d9a0") * (acc * 1.6)[..., None]
 selesai(img, "galeri/06-debu-emas.jpg", rng=r, cahaya=.5)
 
-# 7. Sampul kartu game — perpaduan terang-gelap + kelopak (rasio 3:4)
+
 r = np.random.default_rng(7)
 Ws, Hs = 900, 1200
 W, H = Ws, Hs
